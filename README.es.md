@@ -49,6 +49,13 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
 
 > **Botón `EN / ES` integrado:** Cambia el idioma del panel en cualquier momento desde la cabecera; la posición del botón flotante y la barra rápida se guardan en `localStorage`.
 
+### Capturas Reales en Vivo (Android — `moto g06`)
+
+<p align="center">
+  <img src="./docs/screenshots/01_title_fab.png" alt="Botón flotante Admin en pantalla de título" width="49%"/>
+  <img src="./docs/screenshots/02_admin_panel_es.png" alt="Panel táctil Termina Admin Debug abierto en español" width="49%"/>
+</p>
+
 ### Buenas Prácticas para Evitar Softlocks
 
 *Fear & Hunger 2: Termina* depende de switches estrictos de 3 días/noches, transformaciones *Moonscorched* y bucles propios sobre RPG Maker MV. Para cuidar tus partidas:

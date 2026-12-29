@@ -49,6 +49,13 @@ Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug 
 
 > **Built-in `EN / ES` Toggle:** Switch the panel language anytime from the top header; your button position and quick-bar preference persist in `localStorage`.
 
+### Live Screenshots (Android — `moto g06`)
+
+<p align="center">
+  <img src="./docs/screenshots/01_title_fab.png" alt="Floating Admin gear button on title screen" width="49%"/>
+  <img src="./docs/screenshots/02_admin_panel_es.png" alt="Touch-friendly Admin Debug panel open in Spanish" width="49%"/>
+</p>
+
 ### Safe Debugging Guidelines (Avoiding Softlocks)
 
 *Fear & Hunger 2: Termina* relies on strict 3-day/night switches, Moonscorching flags, and custom RPG Maker MV loops. To keep your saves healthy:
