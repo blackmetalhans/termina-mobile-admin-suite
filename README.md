@@ -1,0 +1,135 @@
+<div align="center">
+
+<img src="./assets/banner.svg" alt="Termina Mobile Admin Debug Suite" width="100%"/>
+
+<br/>
+
+[![Language: EN | ES](https://img.shields.io/badge/Docs-EN%20%7C%20ES-c9a961?style=for-the-badge)](./README.es.md)
+[![Platform: Android](https://img.shields.io/badge/Platform-Android%20(RPG%20Maker%20MV)-8b1e24?style=for-the-badge&logo=android&logoColor=white)](#installation--patching)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3a3347?style=for-the-badge)](./LICENSE)
+[![Datamine: Cut Content](https://img.shields.io/badge/Archive-Datamine%20%26%20Cut%20Content-5e2b33?style=for-the-badge)](./docs/DATAMINE.md)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/YOUR_HANDLE)
+
+**🇬🇧 English** • **[🇪🇸 Leer en Español](./README.es.md)**
+
+</div>
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+> ## ⚠️ PLEASE BUY THE ORIGINAL GAME
+>
+> **This repository does NOT contain APKs, game files, copyrighted sprites, audio, maps, or data from *Fear & Hunger 2: Termina*.**
+> It only distributes original modding code, documentation, SVG artwork, and local research scripts intended for use with **your own legally purchased copy** of the game.
+>
+> Support the solo creator **Miro Haverinen (Orange)** by purchasing *Fear & Hunger 2: Termina* officially:
+> - **Steam:** https://store.steampowered.com/app/2171440/Fear__Hunger_2_Termina/
+> - **itch.io:** https://mirohaver.itch.io/fear-hunger-termina
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Overview
+
+**Termina Mobile Admin Debug Suite** is a clean, community-focused modding toolkit inspired by and built to complement the Android port **`Chokage/Fear-and-Hunger-2-Termina-Mobile`**.
+
+Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug menu, this suite adds a **draggable, touch-friendly floating Admin panel** (`plugins/TerminaAdminDebug.js`) with large tap targets (`≥ 44px`), dark gothic styling, and live inspection across the entire game state — without breaking existing menu mods like `ABYSS_GrimoireMenu.js` or `TY_FnHHexenMenu.js`.
+
+> **Personal Build Note (Missing Sprites Fix):** Prior to building this public toolkit, the author also patched their personal Android build with missing scripts synced from the PC version to resolve sprite-disappearing bugs on mobile WebView. This repo shares only the original, copyright-free tooling and documentation.
+
+### Features (`plugins/TerminaAdminDebug.js`)
+
+| Tab | Capabilities |
+| :--- | :--- |
+| **Status** | Full Heal Party, **God Mode** (continuous HP/MP recovery), **No-Clip**, **Speed (`1× / 2× / 3×`)**, Save Anywhere, Teleport Menu (`CE 347`), Hexen Jump (`Map 31`), Native Debug trigger (`F9`). |
+| **World / End A** | Direct controls for **God Affinities** (`Var #261–#266`: God of F&H, Alll-mer, Rher, Sylvian, Vinushka, Gro-goroth), **Skin Bibles** (`Switch #1421–#1426` + item grant), **Blood Portal Triggers** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`), and a **live searchable inspector** across all named switches and variables (`telectro`, `logic`, `moonscorch`, `ending`, etc.). |
+| **Hexen / Skills** | `+50 Soul Stones` shortcut, Hexen Map `31` jump, and a **live skill unlocker** across all 735 skills (including missing Rher/god/unused skills) for either the leader or full party. |
+| **Maps / Events** | Live list of current map events with coordinates `(x, y)`, **Self-Switch toggles (`A / B / C / D`)**, instant Warp to any event, and searchable **Map Teleport** across all 179 maps. |
+| **Items / Kit** | One-tap **Safe Utility Kit** (Soul Stones, Books of Enlightenment, Matches, Small Keys, Chalk, Bonesaw, Lucky Coins, etc.) plus live searchable **Item / Weapon / Armor spawner**. |
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Repository Structure
+
+```text
+termina-mobile-admin-suite/
+├── assets/
+│   ├── banner.svg               # Original gothic header artwork
+│   ├── datamine-header.svg      # Datamine section SVG banner
+│   ├── divider.svg              # Section divider SVG
+│   └── support-banner.svg       # Support / Buy Me a Coffee SVG banner
+├── docs/
+│   ├── DATAMINE.md              # Documented cut/unused content archive (EN)
+│   └── DATAMINE.es.md           # Documented cut/unused content archive (ES)
+├── plugins/
+│   └── TerminaAdminDebug.js     # Touch-friendly Android Admin/Debug plugin
+├── scripts/
+│   ├── datamine_scanner.py      # Local scanner for your own APK or www/ folder
+│   └── patch_apk.ps1            # Automated Windows APK backup/inject/sign helper
+├── LICENSE                      # MIT License (original toolkit files only)
+├── README.md                    # English documentation
+└── README.es.md                 # Spanish documentation
+```
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Installation & Patching
+
+### Option A — RPG Maker MV / `TY_ModLoader` (Manual)
+1. Copy `plugins/TerminaAdminDebug.js` into your game's `www/js/plugins/` directory (or `www/mods/` if using `TY_ModLoader.js`).
+2. Register it in `www/js/plugins.js`:
+   ```json
+   {"name":"TerminaAdminDebug","status":true,"description":"Touch-friendly Android Admin & Debug Suite (community mod).","parameters":{}}
+   ```
+3. Launch the game and tap the draggable **`⚙`** button in the top-right corner.
+
+### Option B — Android APK Patcher (`scripts/patch_apk.ps1`)
+> **Requirements:** `apktool`, `zipalign`, `apksigner`, `keytool` (JDK + Android SDK Build-Tools), and `adb` (optional for save backup/install).
+
+```powershell
+# Place your own legally obtained APK at .\work\base.apk
+.\scripts\patch_apk.ps1 -ApkPath .\work\base.apk -BackupSaves
+```
+
+> **Important save safety note:** If you sign the patched APK with a different keystore than the already-installed app, Android will reject `adb install -r` with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Always back up saves first (the `-BackupSaves` flag uses binary-safe `adb exec-out` for debuggable builds).
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+<img src="./assets/datamine-header.svg" alt="Datamine & Cut Content" width="100%"/>
+
+Explore our documented exhibition of **real leftovers, test maps, F&H1 remnants, unused items, prototype skills, and stray dev files** discovered inside the game's database — **zero copyrighted media redistributed**.
+
+- **[Read the Datamine Archive (EN)](./docs/DATAMINE.md)**
+- **[Leer el Archivo de Datamine (ES)](./docs/DATAMINE.es.md)**
+- Run the scanner locally on your own copy:
+  ```bash
+  python scripts/datamine_scanner.py /path/to/your/base.apk -o my_datamine.json
+  ```
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Credits & Acknowledgments
+
+A huge thank-you to the creators and community contributors who made *Fear & Hunger 2: Termina* on Android and modding possible:
+
+- **[Miro Haverinen (Orange)](https://mirohaver.itch.io/)** — Creator of *Fear & Hunger* and *Fear & Hunger 2: Termina*.
+- **[Chokage](https://github.com/Chokage/Fear-and-Hunger-2-Termina-Mobile)** — Author of the **Fear & Hunger 2: Termina Mobile (Android)** port that this toolkit builds upon and complements.
+- **Toby Yasha** — Author of `TY_FnHHexenMenu.js` and `TY_ModLoader.js` (clean Hexen menu and mod loading architecture).
+- **Abyss** — Author of `ABYSS_GrimoireMenu.js` (in-game grimoire cheat/teleport menu).
+- **[mattieFM](https://github.com/mattieFM/FearAndHungerModManager)** — Creator of the *Fear & Hunger Mod Manager* ecosystem.
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Support the Project
+
+<a href="https://buymeacoffee.com/YOUR_HANDLE">
+  <img src="./assets/support-banner.svg" alt="Buy Me a Coffee" width="100%"/>
+</a>
+
+- **YouTube:** [Punkito's Archive](https://www.youtube.com/@PunkitosArchive)
+- **GitHub:** [@blackmetalhans](https://github.com/blackmetalhans)
+- **Buy Me a Coffee:** `https://buymeacoffee.com/YOUR_HANDLE` *(replace with your real BMC handle before publishing)*
+
+---
+
+<div align="center">
+  <sub>Community modding & preservation toolkit — Not affiliated with or endorsed by Miro Haverinen (Orange).</sub>
+</div>

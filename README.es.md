@@ -1,0 +1,111 @@
+<div align="center">
+
+<img src="./assets/banner.svg" alt="Termina Mobile Admin Debug Suite" width="100%"/>
+
+<br/>
+
+[![Idioma: ES | EN](https://img.shields.io/badge/Docs-ES%20%7C%20EN-c9a961?style=for-the-badge)](./README.md)
+[![Plataforma: Android](https://img.shields.io/badge/Plataforma-Android%20(RPG%20Maker%20MV)-8b1e24?style=for-the-badge&logo=android&logoColor=white)](#instalación-y-parcheo)
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-3a3347?style=for-the-badge)](./LICENSE)
+[![Datamine: Contenido Cortado](https://img.shields.io/badge/Archivo-Datamine%20y%20Assets%20Inutilizados-5e2b33?style=for-the-badge)](./docs/DATAMINE.es.md)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Apoyar-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/YOUR_HANDLE)
+
+**[🇬🇧 Read in English](./README.md)** • **🇪🇸 Español**
+
+</div>
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+> ## ⚠️ COMPRA EL JUEGO ORIGINAL
+>
+> **Este repositorio NO contiene APKs, archivos del juego, sprites, audio, mapas ni datos con copyright de *Fear & Hunger 2: Termina*.**
+> Solo distribuye código original de modding, documentación, arte SVG y scripts locales pensados para usarse sobre **tu propia copia comprada legalmente**.
+>
+> Apoya al creador independiente **Miro Haverinen (Orange)** comprando *Fear & Hunger 2: Termina* en tiendas oficiales:
+> - **Steam:** https://store.steampowered.com/app/2171440/Fear__Hunger_2_Termina/
+> - **itch.io:** https://mirohaver.itch.io/fear-hunger-termina
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Descripción
+
+**Termina Mobile Admin Debug Suite** es un kit de herramientas comunitario pensado para complementar el port de Android **`Chokage/Fear-and-Hunger-2-Termina-Mobile`**.
+
+Como en Android/WebView no existe una tecla `F9` física para abrir el menú de depuración de RPG Maker MV, este proyecto agrega un **panel táctil flotante y arrastrable** (`plugins/TerminaAdminDebug.js`) con botones grandes (`≥ 44px`), estética oscura gótica e inspección en vivo de todo el juego — compatible sin conflictos con `ABYSS_GrimoireMenu.js` y `TY_FnHHexenMenu.js`.
+
+> **Nota técnica (Fix de sprites desaparecidos):** Además de esta suite, el autor parcheó su build personal de Android inyectando los scripts faltantes de la versión de PC para corregir la desaparición de sprites en WebView móvil. Este repositorio solo distribuye herramientas originales y documentación libre de copyright.
+
+### Funcionalidades (`plugins/TerminaAdminDebug.js`)
+
+| Pestaña | Qué hace |
+| :--- | :--- |
+| **Status** | Curación total del grupo, **God Mode** (recuperación continua HP/MP), **No-Clip** (atravesar muros), **Velocidad (`1× / 2× / 3×`)**, Guardar en cualquier parte, Teleport (`CE 347`), salto al **Hexen (`Mapa 31`)** y apertura del Debug nativo (`F9`). |
+| **World / End A** | Control directo de **Afinidades de Dioses** (`Var #261–#266`: God of F&H, Alll-mer, Rher, Sylvian, Vinushka, Gro-goroth), **Skin Bibles** (`Switch #1421–#1426` + ítem), **Blood Portals** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`) y **buscador en vivo** sobre todos los switches y variables (`telectro`, `logic`, `moonscorch`, `ending`, etc.). |
+| **Hexen / Skills** | Atajo `+50 Soul Stones`, acceso al Hexen y **desbloqueador en vivo** de cualquiera de las 735 skills (incluyendo hechizos de Rher/dioses y skills ocultas/test) para el líder o todo el grupo. |
+| **Maps / Events** | Lista en vivo de los eventos del mapa actual con coordenadas `(x, y)`, **toggles de Self-Switches (`A / B / C / D`)**, teletransporte directo al evento y **Warp por buscador** a cualquiera de los 179 mapas. |
+| **Items / Kit** | **Safe Utility Kit** en un toque (Soul Stones, Books of Enlightenment, Matches, Small Keys, Chalk, Bonesaw, Lucky Coins, etc.) y buscador/spawner para **Items, Armas y Armaduras**. |
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Instalación y Parcheo
+
+### Opción A — Manual (`www/js/plugins/` o `TY_ModLoader`)
+1. Copia `plugins/TerminaAdminDebug.js` en `www/js/plugins/` (o `www/mods/` si usas `TY_ModLoader.js`).
+2. Regístralo en `www/js/plugins.js`:
+   ```json
+   {"name":"TerminaAdminDebug","status":true,"description":"Touch-friendly Android Admin & Debug Suite (community mod).","parameters":{}}
+   ```
+3. Abre el juego y toca el botón flotante **`⚙`** arriba a la derecha.
+
+### Opción B — Script Patcher Android (`scripts/patch_apk.ps1`)
+> **Requisitos:** `apktool`, `zipalign`, `apksigner`, `keytool` (JDK + Android SDK Build-Tools) y `adb` (opcional para respaldar partidas/instalar).
+
+```powershell
+# Coloca tu propia copia del APK en .\work\base.apk
+.\scripts\patch_apk.ps1 -ApkPath .\work\base.apk -BackupSaves
+```
+
+> **Seguridad de partidas:** Si firmas el APK con un keystore distinto al ya instalado, Android bloqueará `adb install -r` (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`). Respalda siempre tus partidas primero (`-BackupSaves` usa `adb exec-out` binario seguro en APKs debuggeables).
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+<img src="./assets/datamine-header.svg" alt="Datamine y Contenido Inutilizado" width="100%"/>
+
+Revisa nuestra exhibición documentada de **restos reales de F&H1, mapas de prueba, ítems sin usar, skills de test y archivos de desarrollo olvidados** encontrados en la base de datos del juego — **sin redistribuir assets con copyright**.
+
+- **[Leer el Archivo de Datamine (ES)](./docs/DATAMINE.es.md)**
+- **[Read the Datamine Archive (EN)](./docs/DATAMINE.md)**
+- Escanea tu propia copia localmente:
+  ```bash
+  python scripts/datamine_scanner.py /ruta/a/tu/base.apk -o mi_datamine.json
+  ```
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Créditos y Agradecimientos
+
+Gracias infinitas a los autores y a la comunidad que hicieron posible *Fear & Hunger 2: Termina* en Android y su escena de modding:
+
+- **[Miro Haverinen (Orange)](https://mirohaver.itch.io/)** — Creador de *Fear & Hunger* y *Fear & Hunger 2: Termina*.
+- **[Chokage](https://github.com/Chokage/Fear-and-Hunger-2-Termina-Mobile)** — Autor del port **Fear & Hunger 2: Termina Mobile (Android)** en el que se inspira y apoya esta suite.
+- **Toby Yasha** — Autor de `TY_FnHHexenMenu.js` y `TY_ModLoader.js`.
+- **Abyss** — Autor de `ABYSS_GrimoireMenu.js`.
+- **[mattieFM](https://github.com/mattieFM/FearAndHungerModManager)** — Creador de *Fear & Hunger Mod Manager*.
+
+<img src="./assets/divider.svg" alt="" width="100%"/>
+
+## Apoya el Proyecto
+
+<a href="https://buymeacoffee.com/YOUR_HANDLE">
+  <img src="./assets/support-banner.svg" alt="Buy Me a Coffee" width="100%"/>
+</a>
+
+- **YouTube:** [Punkito's Archive](https://www.youtube.com/@PunkitosArchive)
+- **GitHub:** [@blackmetalhans](https://github.com/blackmetalhans)
+- **Buy Me a Coffee:** `https://buymeacoffee.com/YOUR_HANDLE` *(reemplaza con tu usuario real antes de publicar)*
+
+---
+
+<div align="center">
+  <sub>Herramienta comunitaria de modding y preservación — No afiliada ni respaldada oficialmente por Miro Haverinen (Orange).</sub>
+</div>

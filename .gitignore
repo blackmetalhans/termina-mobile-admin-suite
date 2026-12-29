@@ -1,0 +1,36 @@
+# Copyrighted game files — NEVER commit these
+*.apk
+*.apks
+*.xapk
+*.aab
+*.dex
+*.rpgsave
+*.tar
+*.zip
+
+# Signing credentials — NEVER commit these
+*.keystore
+*.jks
+*.pk8
+*.pem
+*.key
+
+# Local working directories
+work/
+backups/
+assets_orig/
+data_orig/
+dist/
+build/
+scratch/
+out/
+node_modules/
+__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

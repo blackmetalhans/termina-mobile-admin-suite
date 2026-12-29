@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 110" width="100%" height="auto" role="img" aria-label="Datamine &amp; Cut Content Archive">
+  <defs>
+    <linearGradient id="dmBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d0a12"/>
+      <stop offset="50%" stop-color="#1d1218"/>
+      <stop offset="100%" stop-color="#0d0a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="110" rx="8" fill="url(#dmBg)" stroke="#8b1e24" stroke-opacity="0.55" stroke-width="1.2"/>
+  <g stroke="#c9a961" fill="none" stroke-opacity="0.55" transform="translate(62, 55)">
+    <circle r="28" stroke-width="1.2"/>
+    <circle r="14" stroke-width="1"/>
+    <line x1="-34" y1="0" x2="34" y2="0" stroke-width="0.9"/>
+    <line x1="0" y1="-34" x2="0" y2="34" stroke-width="0.9"/>
+  </g>
+  <text x="116" y="50" fill="#f3ead2" font-family="Georgia, serif" font-size="25" font-weight="700" letter-spacing="3">DATAMINE &amp; CUT CONTENT</text>
+  <text x="116" y="76" fill="#c9a961" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="13" letter-spacing="1.8">DOCUMENTED LEFTOVERS, TEST MAPS, UNUSED ITEMS &amp; F&amp;H1 REMNANTS (NO RAW ASSETS)</text>
+</svg>

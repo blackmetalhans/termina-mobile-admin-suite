@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="auto" role="img" aria-label="Termina Mobile Admin Suite">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09070c"/>
+      <stop offset="50%" stop-color="#14101a"/>
+      <stop offset="100%" stop-color="#0a080d"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#d8cfa8" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#8b1e24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09070c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9a961" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#c9a961" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#f0dfb0" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#c9a961" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#c9a961" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#moonGlow)"/>
+
+  <!-- Subtle frame -->
+  <rect x="18" y="18" width="1164" height="284" rx="8" fill="none" stroke="#c9a961" stroke-opacity="0.28" stroke-width="1.2"/>
+  <rect x="26" y="26" width="1148" height="268" rx="5" fill="none" stroke="#8b1e24" stroke-opacity="0.32" stroke-width="0.9"/>
+
+  <!-- Geometric Occult Sigil (original vector motif) -->
+  <g transform="translate(600, 148)" stroke="#d8c38a" fill="none" opacity="0.16">
+    <circle r="118" stroke-width="1.2"/>
+    <circle r="106" stroke-width="0.7" stroke-dasharray="4 6"/>
+    <circle r="86" stroke-width="0.9"/>
+    <polygon points="0,-86 74,43 -74,43" stroke-width="1"/>
+    <polygon points="0,86 74,-43 -74,-43" stroke-width="1"/>
+    <line x1="-138" y1="0" x2="138" y2="0" stroke-width="0.7"/>
+    <line x1="0" y1="-132" x2="0" y2="132" stroke-width="0.7"/>
+  </g>
+
+  <!-- Pale Moon Crescent -->
+  <g transform="translate(600, 70)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="22" fill="#e6dcc0" opacity="0.92"/>
+    <circle cx="8" cy="-5" r="19" fill="#120d18"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#c9a961" stroke-opacity="0.45" stroke-width="0.9"/>
+  </g>
+
+  <!-- Corner Flourishes -->
+  <g stroke="#c9a961" stroke-opacity="0.6" stroke-width="1.4" fill="none">
+    <path d="M 38 60 L 38 38 L 60 38"/>
+    <path d="M 1162 60 L 1162 38 L 1140 38"/>
+    <path d="M 38 260 L 38 282 L 60 282"/>
+    <path d="M 1162 260 L 1162 282 L 1140 282"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="156" text-anchor="middle" fill="#f3ead2" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" letter-spacing="6">TERMINA MOBILE</text>
+  <text x="600" y="198" text-anchor="middle" fill="#c9a961" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" letter-spacing="10">ADMIN DEBUG SUITE</text>
+
+  <!-- Divider -->
+  <rect x="260" y="216" width="680" height="1.6" fill="url(#goldLine)"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="246" text-anchor="middle" fill="#b7aec2" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="14" letter-spacing="3.5">TOUCH DEBUG MENU  •  HEXEN &amp; ENDING A  •  LOCAL DATAMINE</text>
+  <text x="600" y="274" text-anchor="middle" fill="#a84349" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2">COMMUNITY MODDING TOOLKIT  —  NO GAME ASSETS OR APK INCLUDED</text>
+</svg>
