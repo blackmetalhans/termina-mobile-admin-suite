@@ -8,7 +8,7 @@
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%20(RPG%20Maker%20MV)-8b1e24?style=for-the-badge&logo=android&logoColor=white)](#installation--patching)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3a3347?style=for-the-badge)](./LICENSE)
 [![Datamine: Cut Content](https://img.shields.io/badge/Archive-Datamine%20%26%20Cut%20Content-5e2b33?style=for-the-badge)](./docs/DATAMINE.md)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/YOUR_HANDLE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/punkito)
 
 **🇬🇧 English** • **[🇪🇸 Leer en Español](./README.es.md)**
 
@@ -123,13 +123,13 @@ A huge thank-you to the creators and community contributors who made *Fear & Hun
 
 ## Support the Project
 
-<a href="https://buymeacoffee.com/YOUR_HANDLE">
+<a href="https://buymeacoffee.com/punkito">
   <img src="./assets/support-banner.svg" alt="Buy Me a Coffee" width="100%"/>
 </a>
 
 - **YouTube:** [Punkito's Archive](https://www.youtube.com/@PunkitosArchive)
 - **GitHub:** [@blackmetalhans](https://github.com/blackmetalhans)
-- **Buy Me a Coffee:** `https://buymeacoffee.com/YOUR_HANDLE` *(replace with your real BMC handle before publishing)*
+- **Buy Me a Coffee:** [buymeacoffee.com/punkito](https://buymeacoffee.com/punkito)
 
 ---
 
