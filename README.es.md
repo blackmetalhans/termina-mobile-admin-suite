@@ -48,6 +48,14 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
 
 > **Botón `EN / ES` integrado:** Cambia el idioma del panel en cualquier momento desde la cabecera; la posición del botón flotante y la barra rápida se guardan en `localStorage`.
 
+### Buenas Prácticas para Evitar Softlocks
+
+*Fear & Hunger 2: Termina* depende de switches estrictos de 3 días/noches, transformaciones *Moonscorched* y bucles propios sobre RPG Maker MV. Para cuidar tus partidas:
+- **No te teletransportes directo a mapas de prueba/cortados** (`testmap`, `Church_level2_OLD`, `Otherside_test`) en tu partida principal — usa antes un slot duplicado.
+- **Usa `Tiles / Fix` → `Limpiar Intérprete`** si una escena o evento *Autorun* te congela el movimiento tras un warp.
+- **Usa `Atravesar Muros` con cuidado** en transiciones de mapa para no saltarte switches de entrada ni horarios de NPCs.
+- **Respalda siempre tus saves internos de WebView** (`app_webview/Default/Local Storage/leveldb/` + `shared_prefs/`) antes de instalar un APK refirmado. En Windows PowerShell 5.1, usa siempre streaming binario `.NET` con `adb exec-out` (como hace `scripts/patch_apk.ps1 -BackupSaves`), nunca la redirección `>`, porque corrompe archivos `.tar`.
+
 <img src="./assets/divider.svg" alt="" width="100%"/>
 
 ## Instalación y Parcheo

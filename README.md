@@ -48,6 +48,14 @@ Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug 
 
 > **Built-in `EN / ES` Toggle:** Switch the panel language anytime from the top header; your button position and quick-bar preference persist in `localStorage`.
 
+### Safe Debugging Guidelines (Avoiding Softlocks)
+
+*Fear & Hunger 2: Termina* relies on strict 3-day/night switches, Moonscorching flags, and custom RPG Maker MV loops. To keep your saves healthy:
+- **Never teleport directly into cut/test maps** (`testmap`, `Church_level2_OLD`, `Otherside_test`) on your main save — duplicate a save slot first.
+- **Use `Trigger Fixer` → `Clear Interpreter`** if a cutscene or Autorun event freezes your movement after warping.
+- **Use `No-Clip` sparingly** around transition zones so you don't bypass map entry switches or NPC schedule triggers.
+- **Back up internal WebView saves** (`app_webview/Default/Local Storage/leveldb/` + `shared_prefs/`) before replacing a signed APK. On Windows PowerShell 5.1, always stream `adb exec-out` via binary `.NET` streams (like `scripts/patch_apk.ps1 -BackupSaves`), never via `>` redirect, which corrupts `.tar` archives.
+
 <img src="./assets/divider.svg" alt="" width="100%"/>
 
 ## Repository Structure
