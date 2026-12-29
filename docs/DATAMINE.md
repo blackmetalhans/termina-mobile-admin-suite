@@ -119,6 +119,18 @@ The database still contains **18 commented-out (`///`) relics from *Fear & Hunge
 
 ---
 
+## 6. Ultra-Rare RNG Events & Secret Mechanics
+
+- **1% Moonhead Encounter (*Termina*):** Exiting the Pocketcat room / Golden Gates area has roughly a **1% (`1/100`)** chance to spawn a rare Moonhead NPC.
+- **Deep Woods Unmarked Clearing (*Termina*):** Starting from the yellow tent and hugging the southwestern walls past the generator path leads to an unmarked dead-end area.
+- **Golden Gates State-Shifting Hallways (*Termina*):** Hidden corridors behind the Golden Gates shift layout and access depending on Moonscorch events (e.g. Daan on Day 3) and character-specific paths (e.g. O'saa).
+- **Idle Sanity-for-Hunger Recovery (*Termina*):** Certain hidden alcoves quietly mirror the train's safe-idle behavior, trading hunger for sanity recovery if the player waits inside.
+- **Named Developer Test Tiles (*Termina*):** Beyond standard RPG Maker events, community researchers documented leftover dev tiles internally dubbed `"spooki tile"` and `"give me stuff tile"`.
+- **Dark Priest Robes Dream Dialogue (*F&H1*):** Wearing Dark Priest robes during dream / Rondon interactions unlocks alternate dialogue trees and high-tier item gifts (Opium powder, Empty Scrolls).
+- **Cavedweller Village Massacre RNG (*F&H1*):** Rare fresh-roll world states trigger Moonless guards wiping out the Cavedweller village autonomously.
+
+---
+
 <div align="center">
   <sub>[hidden tile discovered] → <a href="https://github.com/blackmetalhans?tab=repositories">inspect more repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
 </div>

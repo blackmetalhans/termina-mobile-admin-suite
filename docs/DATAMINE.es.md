@@ -119,6 +119,18 @@ La base de datos conserva **18 reliquias comentadas (`///`) de *Fear & Hunger 1*
 
 ---
 
+## 6. Eventos RNG Ultra Raros y Mecánicas Secretas
+
+- **Encuentro Moonhead 1% (*Termina*):** Salir de la sala de Pocketcat / zona de *Golden Gates* tiene aprox. un **1% (`1/100`)** de probabilidad de spawnear un NPC Moonhead rarísimo.
+- **Claro oculto en *Deep Woods* (*Termina*):** Desde la tienda amarilla, pegándote a los muros del suroeste pasado el camino del generador, puedes cruzar a una zona sin marcar.
+- **Pasillos cambiantes de *Golden Gates* (*Termina*):** Corredores secretos detrás de las puertas doradas que cambian según *Moonscorching* (p. ej. Daan en Día 3) o el personaje (p. ej. O'saa).
+- **Intercambio silencioso de Hambre por Cordura (*Termina*):** Algunas alcobas secretas replican el efecto del tren, restaurando cordura a cambio de hambre al quedarse quieto.
+- **Tiles de desarrollo bautizadas (*Termina*):** La comunidad documentó restos de prueba internos conocidos como `"spooki tile"` y `"give me stuff tile"`.
+- **Diálogo oculto con túnica de Sacerdote Oscuro (*F&H1*):** Llevar la túnica en secuencias de sueño / Rondon desbloquea árboles de diálogo únicos y objetos de alto nivel (Opium powder, Empty Scrolls).
+- **Masacre RNG de *Cavedweller Village* (*F&H1*):** Rolls raros al iniciar una partida pueden hacer que los *Moonless guards* eliminen la aldea por su cuenta.
+
+---
+
 <div align="center">
   <sub>[tile oculta descubierta] → <a href="https://github.com/blackmetalhans?tab=repositories">ver más repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
 </div>
