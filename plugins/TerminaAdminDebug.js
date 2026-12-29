@@ -988,30 +988,60 @@
 
     let dragStart = null;
     let moved = false;
-    fab.addEventListener("pointerdown", (e) => {
-      e.stopPropagation();
-      dragStart = { x: e.clientX, y: e.clientY, r: parseFloat(fab.style.right) || 12, t: parseFloat(fab.style.top) || 12 };
+    let lastToggleAt = 0;
+
+    function togglePanelOnce() {
+      const now = Date.now();
+      if (now - lastToggleAt < 280) return;
+      lastToggleAt = now;
+      STATE.open = !STATE.open;
+      render();
+    }
+
+    function beginDrag(cx, cy) {
+      dragStart = { x: cx, y: cy, r: parseFloat(fab.style.right) || 12, t: parseFloat(fab.style.top) || 12 };
       moved = false;
-      try { fab.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    fab.addEventListener("pointermove", (e) => {
+    }
+
+    function moveDrag(cx, cy) {
       if (!dragStart) return;
-      const dx = e.clientX - dragStart.x;
-      const dy = e.clientY - dragStart.y;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+      const dx = cx - dragStart.x;
+      const dy = cy - dragStart.y;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
       if (moved) {
         STATE.fabRight = Math.max(4, Math.min(window.innerWidth - 52, dragStart.r - dx));
         STATE.fabTop = Math.max(4, Math.min(window.innerHeight - 52, dragStart.t + dy));
         fab.style.right = STATE.fabRight + "px";
         fab.style.top = STATE.fabTop + "px";
       }
-    });
-    fab.addEventListener("pointerup", (e) => {
-      e.stopPropagation();
-      if (dragStart && !moved) { STATE.open = !STATE.open; render(); }
+    }
+
+    function endDrag() {
+      if (dragStart && !moved) togglePanelOnce();
       else if (moved) savePrefs();
       dragStart = null;
-    });
+    }
+
+    fab.style.touchAction = "none";
+    fab.style.zIndex = "2147483647";
+    fab.style.pointerEvents = "auto";
+
+    fab.addEventListener("pointerdown", (e) => { e.stopPropagation(); beginDrag(e.clientX, e.clientY); });
+    fab.addEventListener("pointermove", (e) => { if (dragStart) { e.stopPropagation(); moveDrag(e.clientX, e.clientY); } });
+    fab.addEventListener("pointerup", (e) => { e.stopPropagation(); endDrag(); });
+    fab.addEventListener("touchstart", (e) => {
+      e.stopPropagation();
+      const t = e.touches && e.touches[0];
+      if (t) beginDrag(t.clientX, t.clientY);
+    }, { passive: true });
+    fab.addEventListener("touchmove", (e) => {
+      if (!dragStart) return;
+      e.stopPropagation();
+      const t = e.touches && e.touches[0];
+      if (t) moveDrag(t.clientX, t.clientY);
+    }, { passive: true });
+    fab.addEventListener("touchend", (e) => { e.stopPropagation(); endDrag(); }, { passive: true });
+    fab.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); togglePanelOnce(); });
 
     const quickBar = document.createElement("div");
     quickBar.id = "tad-quickbar";
