@@ -103,3 +103,9 @@ The database still contains **18 commented-out (`///`) relics from *Fear & Hunge
 - **Test sprites & icons:** `img/characters/$jeeves1_test.png`, `img/pictures/icon_test.png`
 - **Backup / duplicate copies:** `img/SumRndmDde/menu/menucopy.png`, `img/battlebacks2/train - Copy.png`, `img/characters/$boxes11 - Copy.png`, `img/characters/$card_dealer - Copy.png`, `img/characters/$mister_dough1 - Copy.png`, `img/enemies/neighbour_armL - Copy.png`, `img/enemies/shirts_copy.png`, `img/pictures/ouijacursor - Copy.png`, `img/system/Window - Copy.png` (`(2)`, `(3)`), `img/tilesets/Inside_A5 - Copy.png`, `img/tilesets/Manor_D - Copy.png`, `img/tilesets/Praha_A1 - Copy.png`
 - **Duplicate plain + encrypted Hexen graphics:** `img/pictures/hexen_executioner.png` + `.rpgmvp`, `img/pictures/hexen_golden_gates.png` + `.rpgmvp`, `img/pictures/hexen_sense_contestants.png` + `.rpgmvp`
+
+---
+
+<div align="center">
+  <sub>[hidden tile discovered] → <a href="https://github.com/blackmetalhans?tab=repositories">inspect more repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
+</div>

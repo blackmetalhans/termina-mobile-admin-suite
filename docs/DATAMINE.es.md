@@ -103,3 +103,9 @@ La base de datos conserva **18 reliquias comentadas (`///`) de *Fear & Hunger 1*
 - **Sprites e íconos de test:** `img/characters/$jeeves1_test.png`, `img/pictures/icon_test.png`
 - **Copias de respaldo / duplicados:** `img/SumRndmDde/menu/menucopy.png`, `img/battlebacks2/train - Copy.png`, `img/characters/$boxes11 - Copy.png`, `img/characters/$card_dealer - Copy.png`, `img/characters/$mister_dough1 - Copy.png`, `img/enemies/neighbour_armL - Copy.png`, `img/enemies/shirts_copy.png`, `img/pictures/ouijacursor - Copy.png`, `img/system/Window - Copy.png` (`(2)`, `(3)`), `img/tilesets/Inside_A5 - Copy.png`, `img/tilesets/Manor_D - Copy.png`, `img/tilesets/Praha_A1 - Copy.png`
 - **Gráficos de Hexen duplicados (`.png` + `.rpgmvp`):** `img/pictures/hexen_executioner.*`, `img/pictures/hexen_golden_gates.*`, `img/pictures/hexen_sense_contestants.*`
+
+---
+
+<div align="center">
+  <sub>[tile oculta descubierta] → <a href="https://github.com/blackmetalhans?tab=repositories">ver más repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
+</div>

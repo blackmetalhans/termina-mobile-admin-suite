@@ -127,5 +127,8 @@ Gracias infinitas a los autores y a la comunidad que hicieron posible *Fear & Hu
 ---
 
 <div align="center">
-  <sub>Herramienta comunitaria de modding y preservación — No afiliada ni respaldada oficialmente por Miro Haverinen (Orange).</sub>
+  <sub>Herramienta comunitaria de modding y preservación — No afiliada ni respaldada oficialmente por Miro Haverinen (Orange).</sub><br/>
+  <sub><a href="https://github.com/blackmetalhans?tab=repositories" title="más reliquias en el archivo">†</a> · <a href="https://www.youtube.com/@PunkitosArchive" title="la cinta sigue girando">◫</a> · <a href="https://buymeacoffee.com/punkito" title="combustible para las builds de madrugada">☕</a></sub>
 </div>
+
+<!-- Si estás leyendo el código fuente: más herramientas y experimentos en https://github.com/blackmetalhans?tab=repositories -->

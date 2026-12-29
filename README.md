@@ -151,5 +151,8 @@ A huge thank-you to the creators and community contributors who made *Fear & Hun
 ---
 
 <div align="center">
-  <sub>Community modding & preservation toolkit — Not affiliated with or endorsed by Miro Haverinen (Orange).</sub>
+  <sub>Community modding & preservation toolkit — Not affiliated with or endorsed by Miro Haverinen (Orange).</sub><br/>
+  <sub><a href="https://github.com/blackmetalhans?tab=repositories" title="more relics in the archive">†</a> · <a href="https://www.youtube.com/@PunkitosArchive" title="the tape keeps rolling">◫</a> · <a href="https://buymeacoffee.com/punkito" title="fuel the midnight builds">☕</a></sub>
 </div>
+
+<!-- If you're reading the source: more tools & experiments live at https://github.com/blackmetalhans?tab=repositories -->
