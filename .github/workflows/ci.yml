@@ -1,0 +1,51 @@
+name: CI — Validate Plugin, Scripts & Repo Safety
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax-check RPG Maker MV plugin
+        run: node --check plugins/TerminaAdminDebug.js
+
+      - name: Syntax-check datamine scanner
+        run: python -m py_compile scripts/datamine_scanner.py
+
+      - name: Validate SVG artwork XML
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          svgs = sorted(pathlib.Path("assets").glob("*.svg"))
+          assert svgs, "No SVG assets found"
+          for svg in svgs:
+              ET.fromstring(svg.read_text(encoding="utf-8"))
+              print(f"OK: {svg}")
+          PY
+
+      - name: Ensure no copyrighted binaries or keystores are tracked
+        run: |
+          BAD=$(git ls-files '*.apk' '*.aab' '*.keystore' '*.jks' '*.rpgmvp' '*.ogg' '*.m4a' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Forbidden binary/asset files tracked in git:"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "OK: Zero forbidden binaries tracked."

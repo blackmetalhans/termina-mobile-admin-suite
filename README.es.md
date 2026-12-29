@@ -4,6 +4,7 @@
 
 <br/>
 
+[![CI](https://github.com/blackmetalhans/termina-mobile-admin-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/blackmetalhans/termina-mobile-admin-suite/actions/workflows/ci.yml)
 [![Idioma: ES | EN](https://img.shields.io/badge/Docs-ES%20%7C%20EN-c9a961?style=for-the-badge)](./README.md)
 [![Plataforma: Android](https://img.shields.io/badge/Plataforma-Android%20(RPG%20Maker%20MV)-8b1e24?style=for-the-badge&logo=android&logoColor=white)](#instalación-y-parcheo)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-3a3347?style=for-the-badge)](./LICENSE)
