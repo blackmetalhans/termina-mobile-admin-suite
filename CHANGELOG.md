@@ -4,6 +4,18 @@ All notable changes to **Termina Mobile Admin Debug Suite** are documented in th
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [3.1.0] - 2026-12-29
+
+### Added
+- **1-Tap NG+ & Ending Cutscenes (Termina World Tab)**:
+  - `✦ Unlock NG+ Endings (A/B/C)` (`<Global Meta>` switches `1428`–`1440`, with Undo).
+  - `🎬 Ending A (Logic — V1814)`, `🎬 Ending B (Rher — V1388)`, `🎬 Ending C (Sulfur — V1389)` one-tap cutscene launchers into `Map 154`.
+- **`✕` Clear Button** next to every search box for instant touch clearing.
+
+### Fixed
+- **Android Backspace Stolen by RPG Maker MV**: added `stopPropagation()` on `keydown`/`keyup`/`keypress` inside `#tad-panel` and search inputs so `Input._onKeyDown` no longer blocks Backspace.
+- **Tile/Trigger Overlay Alignment on Mobile WebView**: restored exact 1:1 CSS viewport canvas sizing (`cv.width = window.innerWidth`, `setTransform(1,0,0,1,0,0)`) so passability tiles and trigger boxes align pixel-perfect on high-DPI Android screens.
+
 ## [3.0.0] - 2026-12-29
 
 ### Added

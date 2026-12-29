@@ -134,7 +134,7 @@ function runProfile(label, dataSystem, dataMapInfos, expectedProfile) {
   vm.runInNewContext(pluginSrc, sandbox, { filename: "TerminaAdminDebug.js" });
 
   assert.ok(sandbox.window.TerminaAdmin, `[${label}] TerminaAdmin API missing`);
-  assert.strictEqual(sandbox.window.TerminaAdmin.version, "3.0.0", `[${label}] unexpected version`);
+  assert.strictEqual(sandbox.window.TerminaAdmin.version, "3.1.0", `[${label}] unexpected version`);
   assert.strictEqual(sandbox.window.TerminaAdmin.detectProfile(), expectedProfile, `[${label}] wrong profile`);
   const snap = JSON.parse(sandbox.window.TerminaAdmin.snapshot());
   assert.strictEqual(snap.profile, expectedProfile, `[${label}] snapshot profile mismatch`);

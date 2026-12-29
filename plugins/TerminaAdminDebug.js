@@ -1,11 +1,11 @@
 //=============================================================================
-// TerminaAdminDebug.js — Dual-Game Mobile Admin & Debug Suite (v3.0.0)
+// TerminaAdminDebug.js — Dual-Game Mobile Admin & Debug Suite (v3.1.0)
 // For Fear & Hunger 1 & Fear & Hunger 2: Termina (Android / RPG Maker MV)
 // License: MIT (community plugin; contains zero copyrighted game assets)
 // Compatible with ABYSS_GrimoireMenu.js, TY_FnHHexenMenu.js & TY_ModLoader.js
 //=============================================================================
 /*:
- * @plugindesc v3.0.0 Dual-game touch-friendly Admin & Debug Suite for Android (F&H1 + Termina auto-detect, DPR-aware Live Overlay, Undo Stack, Safe Warp, Battle Tools, Smooth Mode, EN/ES).
+ * @plugindesc v3.1.0 Dual-game touch-friendly Admin & Debug Suite for Android (F&H1 + Termina auto-detect, 1-tap NG+ & Ending A/B/C cutscenes, Backspace fix + Clear button, Live Overlay, Undo Stack, Safe Warp, EN/ES).
  * @author Punkito (blackmetalhans) — Community Mod
  *
  * @param ButtonLabel
@@ -39,7 +39,7 @@
   "use strict";
 
   const PLUGIN_NAME = "TerminaAdminDebug";
-  const VERSION = "3.0.0";
+  const VERSION = "3.1.0";
   const PREFS_KEY = "termina_admin_debug_prefs_v3";
   const LEGACY_PREFS_KEY = "termina_admin_debug_prefs_v2";
   const params = (typeof PluginManager !== "undefined" && PluginManager.parameters)
@@ -616,12 +616,9 @@
     const cv = getOverlayCanvas();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const wantW = Math.round(vw * dpr);
-    const wantH = Math.round(vh * dpr);
-    if (cv.width !== wantW || cv.height !== wantH) {
-      cv.width = wantW;
-      cv.height = wantH;
+    if (cv.width !== vw || cv.height !== vh) {
+      cv.width = vw;
+      cv.height = vh;
       force = true;
     }
 
@@ -630,13 +627,13 @@
     const px = $gamePlayer.x;
     const py = $gamePlayer.y;
     const rk = `${Math.round(rect.left)},${Math.round(rect.top)},${Math.round(rect.width)}x${Math.round(rect.height)}`;
-    const key = `${$gameMap.mapId()}|${dx},${dy}|${px},${py}|${rk}|${STATE.overlayEvents ? 1 : 0}${STATE.overlayPass ? 1 : 0}${STATE.overlayLabels ? 1 : 0}|${dpr}`;
+    const key = `${$gameMap.mapId()}|${dx},${dy}|${px},${py}|${rk}|${STATE.overlayEvents ? 1 : 0}${STATE.overlayPass ? 1 : 0}${STATE.overlayLabels ? 1 : 0}`;
     if (!force && STATE._ovKey === key) return;
     STATE._ovKey = key;
     STATE._ovCleared = false;
 
     const ctx = cv.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, vw, vh);
 
     if (STATE.overlayPass) {
@@ -867,10 +864,16 @@
         margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(201,169,97,0.25);
         color: #c9a961; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
       }
+      .tad-search-wrap { display: flex; gap: 6px; margin-bottom: 8px; }
       .tad-search {
-        width: 100%; box-sizing: border-box; min-height: 42px; padding: 8px 12px; margin-bottom: 8px;
+        flex: 1 1 auto; width: 100%; box-sizing: border-box; min-height: 42px; padding: 8px 12px;
         border-radius: 6px; border: 1px solid rgba(201,169,97,0.45); background: #181320;
         color: #f3ead2; font-size: 14px;
+      }
+      .tad-clear-btn {
+        min-width: 42px; min-height: 42px; border-radius: 6px;
+        border: 1px solid rgba(201,169,97,0.45); background: #2d1217; color: #f3ead2;
+        font-size: 15px; font-weight: 700; cursor: pointer; flex-shrink: 0;
       }
       .tad-row {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1032,7 +1035,7 @@
       <div class="tad-section">${t("activeBlockers")} (${blockers.length})</div>
       ${blockerHtml}
       <div class="tad-section">${t("ceRunner")}</div>
-      <input id="tad-ce-search" class="tad-search" type="text" placeholder="Search Common Event (e.g. teleport, hexen, save)..." value="${esc(STATE.ceQuery)}" />
+      <div class="tad-search-wrap"><input id="tad-ce-search" class="tad-search" type="text" placeholder="Search Common Event (e.g. teleport, hexen, save)..." value="${esc(STATE.ceQuery)}" /><button type="button" class="tad-clear-btn" data-clear="tad-ce-search">✕</button></div>
       <div id="tad-results"></div>
     `;
     renderCeResults(document.getElementById("tad-results"));
@@ -1075,11 +1078,18 @@
     let presetHtml = "";
     if (profile.id === "termina") {
       presetHtml = `
-        <div class="tad-section">One-Tap Highlights &amp; Souls (Termina)</div>
+        <div class="tad-section">One-Tap Highlights, Souls &amp; NG+ (Termina)</div>
         <div class="tad-grid">
           <button class="tad-btn on" data-act="all-souls">✦ All Contestant Souls (12)</button>
           <button class="tad-btn on" data-act="max-gods">✦ Max God Affinities (cap 2–3)</button>
           <button class="tad-btn on" data-act="all-bibles">✦ All Skin Bibles (6)</button>
+          <button class="tad-btn on" data-act="unlock-ngplus">✦ Unlock NG+ Endings (A/B/C)</button>
+        </div>
+        <div class="tad-section">1-Tap Ending Cutscenes (Map 154)</div>
+        <div class="tad-grid">
+          <button class="tad-btn warn" data-act="play-ending" data-end="A" ${onMap() ? "" : "disabled"}>🎬 Ending A (Logic)</button>
+          <button class="tad-btn warn" data-act="play-ending" data-end="B" ${onMap() ? "" : "disabled"}>🎬 Ending B (Rher)</button>
+          <button class="tad-btn warn" data-act="play-ending" data-end="C" ${onMap() ? "" : "disabled"}>🎬 Ending C (Sulfur)</button>
         </div>`;
     } else if (profile.id === "fh1") {
       presetHtml = `
@@ -1153,7 +1163,7 @@
         <button class="tad-btn sm ${isSw ? "on" : ""}" data-act="world-mode" data-mode="sw">Switches (${$dataSystem.switches.length - 1})</button>
         <button class="tad-btn sm ${!isSw ? "on" : ""}" data-act="world-mode" data-mode="var">Variables (${$dataSystem.variables.length - 1})</button>
       </div>
-      <input id="tad-world-search" class="tad-search" type="text" placeholder="${t("searchPlaceholder")}" value="${esc(STATE.worldQuery)}" />
+      <div class="tad-search-wrap"><input id="tad-world-search" class="tad-search" type="text" placeholder="${t("searchPlaceholder")}" value="${esc(STATE.worldQuery)}" /><button type="button" class="tad-clear-btn" data-clear="tad-world-search">✕</button></div>
       <div id="tad-results"></div>
     `;
     renderWorldResults(document.getElementById("tad-results"));
@@ -1194,7 +1204,7 @@
         ${profile.hasHexenMap ? `<button class="tad-btn" data-act="goto-hexen" ${onMap() ? "" : "disabled"}>${t("hexenJump")}</button>` : ""}
         <button class="tad-btn ${STATE.skillAllParty ? "on" : ""}" data-act="skill-party">Target: ${STATE.skillAllParty ? "All Party" : "Leader"}</button>
       </div>
-      <input id="tad-skill-search" class="tad-search" type="text" placeholder="rher, golden gate, mind read, black orb..." value="${esc(STATE.skillQuery)}" />
+      <div class="tad-search-wrap"><input id="tad-skill-search" class="tad-search" type="text" placeholder="rher, golden gate, mind read, black orb..." value="${esc(STATE.skillQuery)}" /><button type="button" class="tad-clear-btn" data-clear="tad-skill-search">✕</button></div>
       <div id="tad-results"></div>
     `;
     renderSkillResults(document.getElementById("tad-results"));
@@ -1236,7 +1246,7 @@
 
     body.innerHTML = `
       <div class="tad-section">Warp to Any Map (Safe Auto-Spawn)</div>
-      <input id="tad-map-search" class="tad-search" type="text" placeholder="hexen, bunker, tower, test, person..." value="${esc(STATE.mapQuery)}" />
+      <div class="tad-search-wrap"><input id="tad-map-search" class="tad-search" type="text" placeholder="hexen, bunker, tower, test, person..." value="${esc(STATE.mapQuery)}" /><button type="button" class="tad-clear-btn" data-clear="tad-map-search">✕</button></div>
       <div id="tad-results"></div>
       <div class="tad-section">Current Map Events (${events.length})</div>
       ${evRows || `<div class="tad-note">${onMap() ? "No events." : t("mapOnly")}</div>`}
@@ -1282,7 +1292,7 @@
         <button class="tad-btn sm ${cat === "weapon" ? "on" : ""}" data-act="item-cat" data-cat="weapon">Weapons</button>
         <button class="tad-btn sm ${cat === "armor" ? "on" : ""}" data-act="item-cat" data-cat="armor">Armors</button>
       </div>
-      <input id="tad-item-search" class="tad-search" type="text" placeholder="soul stone, empty scroll, book..." value="${esc(STATE.itemQuery)}" />
+      <div class="tad-search-wrap"><input id="tad-item-search" class="tad-search" type="text" placeholder="soul stone, empty scroll, book..." value="${esc(STATE.itemQuery)}" /><button type="button" class="tad-clear-btn" data-clear="tad-item-search">✕</button></div>
       <div id="tad-results"></div>
     `;
     renderItemResults(document.getElementById("tad-results"));
@@ -1301,6 +1311,9 @@
   function bindSearchInput(id, stateKey, renderFn) {
     const el = document.getElementById(id);
     if (!el) return;
+    ["keydown", "keyup", "keypress"].forEach((ev) => {
+      el.addEventListener(ev, (e) => e.stopPropagation());
+    });
     el.addEventListener("input", () => {
       STATE[stateKey] = el.value;
       clearTimeout(STATE._searchTimer);
@@ -1309,6 +1322,16 @@
         if (res) renderFn(res);
       }, 80);
     });
+    const clr = document.querySelector(`[data-clear="${id}"]`);
+    if (clr) {
+      clr.addEventListener("click", () => {
+        el.value = "";
+        STATE[stateKey] = "";
+        const res = document.getElementById("tad-results");
+        if (res) renderFn(res);
+        el.focus();
+      });
+    }
   }
 
   function render() {
@@ -1499,6 +1522,26 @@
         pushUndo({ label: "All Skin Bibles", switches: prevSw, items: prevItems });
         notify(STATE.lang === "es" ? "¡6 Skin Bibles desbloqueadas!" : "All 6 Skin Bibles unlocked!");
         render();
+      }
+      else if (act === "unlock-ngplus") {
+        if (profile.id !== "termina" || !inGame()) return;
+        const ids = [1428, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440];
+        const prev = ids.map((id) => [id, $gameSwitches.value(id)]);
+        pushUndo({ label: "Unlock NG+ Endings", switches: prev });
+        ids.forEach((id) => $gameSwitches.setValue(id, true));
+        notify(STATE.lang === "es" ? "¡NG+ y todos los Finales (A/B/C + 8 PJs) desbloqueados!" : "All NG+ Global Endings (A/B/C + 8 Chars) unlocked!");
+        render();
+      }
+      else if (act === "play-ending") {
+        if (profile.id !== "termina" || !onMap()) { notify(t("mapOnly")); return; }
+        const kind = btn.dataset.end;
+        const prevVars = [[1814, $gameVariables.value(1814)], [1388, $gameVariables.value(1388)], [1389, $gameVariables.value(1389)]];
+        pushUndo({ label: `Ending ${kind}`, vars: prevVars });
+        $gameVariables.setValue(1814, kind === "A" ? 1 : 0);
+        $gameVariables.setValue(1388, kind === "B" ? 1 : 0);
+        $gameVariables.setValue(1389, kind === "C" ? 1 : 0);
+        notify(`Launching Ending ${kind} cutscene...`);
+        safeWarpToMap(154, 8, 8);
       }
       else if (act === "sw-toggle") {
         const id = Number(btn.dataset.id);
@@ -1720,7 +1763,7 @@
       </div>
       <div id="tad-body"></div>
     `;
-    ["touchstart", "touchmove", "touchend", "mousedown", "mouseup", "pointerdown", "click"].forEach((ev) => {
+    ["touchstart", "touchmove", "touchend", "mousedown", "mouseup", "pointerdown", "click", "keydown", "keyup", "keypress"].forEach((ev) => {
       panel.addEventListener(ev, (e) => e.stopPropagation());
     });
     panel.querySelector("#tad-close").addEventListener("click", () => { STATE.open = false; render(); });
