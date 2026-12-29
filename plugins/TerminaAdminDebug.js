@@ -90,6 +90,7 @@
     en: {
       tabs: { status: "Status", overlay: "Overlay / Fix", world: "World / End A", hexen: "Hexen / Skills", maps: "Maps / Events", items: "Items / Kit" },
       heal: "Full Heal Party",
+      winBattle: "⚔ Win Battle",
       god: "God Mode",
       noclip: "No-Clip",
       speed: "Speed",
@@ -112,6 +113,7 @@
     es: {
       tabs: { status: "Estado", overlay: "Tiles / Fix", world: "Mundo / Fin A", hexen: "Hexen / Skills", maps: "Mapas / Eventos", items: "Items / Kit" },
       heal: "Curar Grupo",
+      winBattle: "⚔ Ganar Combate",
       god: "Modo Dios",
       noclip: "Atravesar Muros",
       speed: "Velocidad",
@@ -524,9 +526,10 @@
     const pos = inGame() && $gamePlayer ? `${$gamePlayer.x}, ${$gamePlayer.y}` : "?, ?";
 
     body.innerHTML = `
-      <div class="tad-note"><b>${esc(mapInfo)}</b> • Pos: <b>(${pos})</b> • <code>v2.0.0</code></div>
+      <div class="tad-note"><b>${esc(mapInfo)}</b> • Pos: <b>(${pos})</b> • <code>v2.1.0</code></div>
       <div class="tad-grid">
         <button class="tad-btn" data-act="heal">${t("heal")}</button>
+        <button class="tad-btn warn" data-act="win-battle">${t("winBattle")}</button>
         <button class="tad-btn ${STATE.godMode ? "on" : ""}" data-act="god">${t("god")}: ${STATE.godMode ? "ON" : "OFF"}</button>
         <button class="tad-btn ${STATE.noClip ? "on" : ""}" data-act="noclip">${t("noclip")}: ${STATE.noClip ? "ON" : "OFF"}</button>
         <button class="tad-btn ${STATE.speedLevel > 0 ? "on" : ""}" data-act="speed">${t("speed")}: ${STATE.speedLevel + 1}×</button>
@@ -887,6 +890,17 @@
         if (inGame() && $gameTemp) $gameTemp.reserveCommonEvent(Number(btn.dataset.id));
         notify(`Queued CE #${btn.dataset.id}`);
       }
+      else if (act === "win-battle") {
+        if (inGame() && typeof $gameParty.inBattle === "function" && $gameParty.inBattle() && typeof $gameTroop !== "undefined" && $gameTroop) {
+          const alive = $gameTroop.aliveMembers();
+          alive.forEach((enemy) => { if (enemy && enemy.die) { enemy.setHp(0); enemy.die(); enemy.refresh(); } });
+          if (typeof BattleManager !== "undefined" && BattleManager.checkBattleEnd) BattleManager.checkBattleEnd();
+          STATE.open = false; render();
+          notify(STATE.lang === "es" ? `Combate ganado (${alive.length})` : `Defeated ${alive.length} enemy(ies)`);
+        } else {
+          notify(STATE.lang === "es" ? "Solo funciona en combate" : "Enter a battle first");
+        }
+      }
       else if (act === "snapshot") {
         const snap = buildSnapshot();
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1062,7 +1076,7 @@
     panel.id = "tad-panel";
     panel.innerHTML = `
       <div id="tad-header">
-        <div id="tad-title">Termina Admin Debug <span>v2.0</span></div>
+        <div id="tad-title">Termina Admin Debug <span>v2.1</span></div>
         <div class="tad-hdr-btns">
           <button id="tad-lang" class="tad-hdr-btn" type="button">EN</button>
           <button id="tad-close" class="tad-hdr-btn" type="button">✕</button>
