@@ -106,6 +106,19 @@ The database still contains **18 commented-out (`///`) relics from *Fear & Hunge
 
 ---
 
+## 5. Community-Documented Cut Content & Curiosities (*F&H1* & *Termina*)
+
+*Historical notes compiled from community research & speedrunning documentation (no game media redistributed):*
+
+- **24 Unused "Wounded" Sprites (*Termina*):** Scrapped sprites across all 8 playable contestants intended for an extended crucifixion/torture sequence after losing to a Decrepit Priest.
+- **Alternate Doppelgängers (*Termina*):** Early Olivia doppelgänger fused into a fleshy wheelchair and an early head-swap battle sprite for Abella's doppelgänger.
+- **Internal Naming Swaps (*Termina*):** Early internal references labeled *The Platoon* as `"Spank Tank"`, while *Moonless*'s embedded blade and *Heartless One*'s weapon swapped between *Red Virtue* and *Black Steel*.
+- **Cut Lore & Dialogue (*Termina*):** Commented-out event text (such as *Dragoul of Lyra*), early Skin Bible drafts, and unreachable dialogue branches for Karin, Caligura, and Marina.
+- **Obscure World Events (*Termina*):** Concealed forest chest past the shrine guarded by an owl cultist ambush; harvestable lavender near Tunnel 1 missing matching standard sprite/text.
+- **Infamous *F&H1* Debug Tiles:** Invisible floor tiles left in production maps (e.g., infinite Meat Pie, forced recruitment of *Nash'hrah* or *The Girl*, and the *Marriage* player-ID override state glitch).
+
+---
+
 <div align="center">
   <sub>[hidden tile discovered] → <a href="https://github.com/blackmetalhans?tab=repositories">inspect more repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
 </div>

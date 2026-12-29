@@ -106,6 +106,19 @@ La base de datos conserva **18 reliquias comentadas (`///`) de *Fear & Hunger 1*
 
 ---
 
+## 5. Curiosidades y Contenido Cortado Documentado por la Comunidad (*F&H1* y *Termina*)
+
+*Notas históricas recopiladas de investigación comunitaria y speedrunning (sin redistribuir media con copyright):*
+
+- **24 sprites "wounded" inutilizados (*Termina*):** Set descartado para los 8 personajes jugables, pensado para una secuencia extendida tras perder contra un *Decrepit Priest*.
+- **Doppelgängers alternativos (*Termina*):** Diseño temprano de Olivia fusionada con una silla de ruedas de carne y sprite de batalla antiguo de Abella doppelgänger.
+- **Cambios internos de nombres (*Termina*):** Referencias tempranas llamaban `"Spank Tank"` a *The Platoon*; la hoja clavada en *Moonless* y el arma de *Heartless One* intercambiaron entre *Red Virtue* y *Black Steel*.
+- **Lore y diálogos cortados (*Termina*):** Texto comentado en eventos (como *Dragoul of Lyra*), borradores tempranos de *Skin Bibles* y ramas inalcanzables de Karin, Caligura y Marina.
+- **Eventos rarísimos del mapa (*Termina*):** Cofre escondido en el bosque pasado el santuario con emboscada de cultistas búho; planta de lavanda cosechable cerca del Túnel 1 sin sprite/texto estándar.
+- **Debug Tiles legendarias (*F&H1*):** Tiles invisibles olvidadas en mapas de producción (p. ej. *Meat Pie* infinita, reclutamiento forzado de *Nash'hrah* o *The Girl*, y el glitch que sobrescribe el ID del jugador a estado *Marriage*).
+
+---
+
 <div align="center">
   <sub>[tile oculta descubierta] → <a href="https://github.com/blackmetalhans?tab=repositories">ver más repos</a> · <a href="https://www.youtube.com/@PunkitosArchive">punkito's archive</a></sub>
 </div>
