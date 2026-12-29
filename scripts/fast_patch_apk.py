@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """
-fast_patch_apk.py — Fast ZIP-level APK patcher for Fear & Hunger 2: Termina (Android)
+fast_patch_apk.py — Fast ZIP-level APK patcher for Fear & Hunger 1 & 2: Termina (Android)
 
-Patches your own legally obtained APK (e.g. from Chokage's Android port) without
-unpacking 1.4 GB with apktool:
-  1. Streams every entry preserving original compression (ZIP_STORED / ZIP_DEFLATED).
-  2. Strips old META-INF signature files (*.SF, *.RSA, *.DSA, *.EC, MANIFEST.MF).
-  3. Injects plugins/TerminaAdminDebug.js into assets/www/js/plugins/.
-  4. Registers TerminaAdminDebug in assets/www/js/plugins.js (idempotent).
+Patches your own legally obtained APK (supports both `assets/www/` and `www/` layouts)
+without unpacking 1.4 GB with apktool:
+  1. Auto-detects RPG Maker MV root prefix (`assets/www/` or `www/`).
+  2. Streams every entry preserving original compression (ZIP_STORED / ZIP_DEFLATED).
+  3. Strips old META-INF signature files (MANIFEST.MF, *.SF, *.RSA, *.DSA, *.EC, STAMP-CERT-SHA256).
+  4. Injects plugins/TerminaAdminDebug.js into <prefix>js/plugins/.
+  5. Registers (or re-enables) TerminaAdminDebug in <prefix>js/plugins.js safely
+     (handles UTF-8 BOM, CRLF, empty arrays, trailing commas, and missing semicolons).
 
-After running this script, sign the output APK with uber-apk-signer or apksigner:
+After running this script, align and sign the output APK:
   java -jar uber-apk-signer.jar -a <output_unsigned.apk>
+  (If using apksigner directly, run `zipalign -p -f 4` FIRST.)
 
 Zero copyrighted assets are included or downloaded by this script.
 """
@@ -24,11 +27,10 @@ import zipfile
 from pathlib import Path
 
 SIG_EXTS = (".sf", ".rsa", ".dsa", ".ec")
-PLUGIN_REL_PATH = "assets/www/js/plugins/TerminaAdminDebug.js"
-PLUGINS_JS_PATH = "assets/www/js/plugins.js"
-PLUGIN_ENTRY = (
-    ',{"name":"TerminaAdminDebug","status":true,'
-    '"description":"Touch-friendly Android Admin & Debug Suite (community mod).","parameters":{}}'
+DEFAULT_PLUGIN_NAME = "TerminaAdminDebug"
+PLUGIN_ENTRY_TEMPLATE = (
+    '{{"name":"{name}","status":true,'
+    '"description":"Dual-game touch-friendly Android Admin & Debug Suite (community mod).","parameters":{{}}}}'
 )
 
 
@@ -36,24 +38,73 @@ def is_old_signature(name: str) -> bool:
     low = name.lower()
     if not low.startswith("meta-inf/"):
         return False
-    return low.endswith("manifest.mf") or any(low.endswith(ext) for ext in SIG_EXTS)
+    base = low.split("/", 1)[1]
+    return (
+        base == "manifest.mf"
+        or base == "stamp-cert-sha256"
+        or base.startswith("sig-")
+        or any(base.endswith(ext) for ext in SIG_EXTS)
+    )
 
 
-def register_plugin(plugins_js_bytes: bytes) -> tuple[bytes, bool]:
-    text = plugins_js_bytes.decode("utf-8")
-    if re.search(r'"name"\s*:\s*"TerminaAdminDebug"', text):
-        return plugins_js_bytes, False
-    updated, count = re.subn(r"(\s*\];\s*)$", f"{PLUGIN_ENTRY}\n];\n", text, count=1)
-    if count != 1:
-        raise RuntimeError("Could not locate closing `];` in assets/www/js/plugins.js")
+def detect_www_prefix(names: list[str]) -> str:
+    candidates = []
+    if any(n == "assets/www/js/plugins.js" for n in names):
+        candidates.append("assets/www/")
+    if any(n == "www/js/plugins.js" for n in names):
+        candidates.append("www/")
+    if len(candidates) == 1:
+        return candidates[0]
+    found = [n for n in names if n.lower().endswith("js/plugins.js")]
+    if len(candidates) > 1:
+        raise RuntimeError(f"Ambiguous RPG Maker MV layout (found multiple plugins.js): {found}")
+    raise RuntimeError(f"Could not find assets/www/js/plugins.js or www/js/plugins.js in APK. Matches: {found}")
+
+
+def register_plugin(plugins_js_bytes: bytes, plugin_name: str = DEFAULT_PLUGIN_NAME) -> tuple[bytes, bool]:
+    text = plugins_js_bytes.decode("utf-8-sig")
+    if "$plugins" not in text:
+        raise RuntimeError("plugins.js does not contain a `$plugins` declaration.")
+
+    entry = PLUGIN_ENTRY_TEMPLATE.format(name=plugin_name)
+    existing_rx = re.compile(
+        rf'("name"\s*:\s*"{re.escape(plugin_name)}"\s*,\s*"status"\s*:\s*)(false|true)'
+    )
+    m = existing_rx.search(text)
+    if m:
+        if m.group(2) == "false":
+            updated = text[:m.start(2)] + "true" + text[m.end(2):]
+            return updated.encode("utf-8"), True
+        return text.encode("utf-8"), False
+
+    newline = "\r\n" if "\r\n" in text else "\n"
+    arr_rx = re.compile(r"(\[\s*)(.*?)(\s*\])(\s*;?\s*(?://[^\r\n]*)?\s*)$", re.S)
+    match = arr_rx.search(text)
+    if not match:
+        raise RuntimeError("Could not locate closing `]` of `$plugins` array in plugins.js")
+
+    inner = match.group(2).rstrip()
+    if inner.endswith(","):
+        inner = inner[:-1].rstrip()
+    if inner:
+        new_inner = f"{inner},{newline}{entry}"
+    else:
+        new_inner = f"{newline}{entry}"
+
+    suffix = match.group(4)
+    if ";" not in suffix:
+        suffix = ";" + newline
+    updated = text[:match.start()] + match.group(1) + new_inner + newline + match.group(3) + suffix
     return updated.encode("utf-8"), True
 
 
-def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path) -> None:
+def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path, plugin_name: str = DEFAULT_PLUGIN_NAME) -> None:
     if not in_apk.is_file():
         raise FileNotFoundError(f"Input APK not found: {in_apk}")
     if not plugin_src.is_file():
         raise FileNotFoundError(f"Plugin file not found: {plugin_src}")
+    if in_apk.resolve() == out_apk.resolve():
+        raise ValueError("Output APK path must be different from input APK path.")
 
     plugin_bytes = plugin_src.read_bytes()
     out_apk.parent.mkdir(parents=True, exist_ok=True)
@@ -62,42 +113,53 @@ def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path) -> None:
     stripped = 0
     registered = False
     replaced_plugin = False
+    found_plugins_js = False
 
-    with zipfile.ZipFile(in_apk, "r") as zin, zipfile.ZipFile(out_apk, "w", allowZip64=True) as zout:
-        for info in zin.infolist():
-            if is_old_signature(info.filename):
-                stripped += 1
-                continue
-            if info.filename == PLUGIN_REL_PATH:
-                # Replaced below with fresh plugin bytes
-                replaced_plugin = True
-                continue
-            data = zin.read(info.filename)
-            if info.filename == PLUGINS_JS_PATH:
-                data, registered = register_plugin(data)
-            new_info = zipfile.ZipInfo(info.filename, date_time=info.date_time)
-            new_info.compress_type = info.compress_type
-            new_info.external_attr = info.external_attr
-            new_info.create_system = info.create_system
-            zout.writestr(new_info, data)
-            copied += 1
+    with zipfile.ZipFile(in_apk, "r") as zin:
+        prefix = detect_www_prefix(zin.namelist())
+        plugin_rel_path = f"{prefix}js/plugins/{plugin_name}.js"
+        plugins_js_path = f"{prefix}js/plugins.js"
 
-        plugin_info = zipfile.ZipInfo(PLUGIN_REL_PATH)
-        plugin_info.compress_type = zipfile.ZIP_DEFLATED
-        zout.writestr(plugin_info, plugin_bytes)
+        with zipfile.ZipFile(out_apk, "w", allowZip64=True) as zout:
+            for info in zin.infolist():
+                if is_old_signature(info.filename):
+                    stripped += 1
+                    continue
+                if info.filename == plugin_rel_path:
+                    replaced_plugin = True
+                    continue
+                data = zin.read(info.filename)
+                if info.filename == plugins_js_path:
+                    found_plugins_js = True
+                    data, registered = register_plugin(data, plugin_name=plugin_name)
+                new_info = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+                new_info.compress_type = info.compress_type
+                new_info.external_attr = info.external_attr
+                new_info.create_system = info.create_system
+                zout.writestr(new_info, data)
+                copied += 1
+
+            if not found_plugins_js:
+                raise RuntimeError(f"Expected {plugins_js_path} was not processed.")
+
+            plugin_info = zipfile.ZipInfo(plugin_rel_path)
+            plugin_info.compress_type = zipfile.ZIP_DEFLATED
+            plugin_info.external_attr = 0o644 << 16
+            zout.writestr(plugin_info, plugin_bytes)
 
     print(f"[OK] Patched APK written to: {out_apk}")
-    print(f"     Entries copied: {copied} | META-INF stripped: {stripped}")
+    print(f"     Layout detected: {prefix} | Entries copied: {copied} | META-INF stripped: {stripped}")
     print(f"     plugins.js updated: {registered} | plugin overwritten: {replaced_plugin}")
     print(f"     Next step: java -jar uber-apk-signer.jar -a \"{out_apk}\"")
+    print("     (If using apksigner directly, run `zipalign -p -f 4` BEFORE signing.)")
 
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
-        description="Fast ZIP-level APK patcher for TerminaAdminDebug.js (no apktool required)."
+        description="Fast ZIP-level APK patcher for F&H1 & Termina (no apktool required)."
     )
-    parser.add_argument("input_apk", type=Path, help="Path to your own legally obtained Termina APK")
+    parser.add_argument("input_apk", type=Path, help="Path to your own legally obtained F&H1 or Termina APK")
     parser.add_argument("output_apk", type=Path, help="Output path for the unsigned patched APK")
     parser.add_argument(
         "--plugin",
@@ -105,8 +167,13 @@ def main() -> int:
         default=repo_root / "plugins" / "TerminaAdminDebug.js",
         help="Path to TerminaAdminDebug.js (defaults to repo plugins/TerminaAdminDebug.js)",
     )
+    parser.add_argument(
+        "--plugin-name",
+        default=DEFAULT_PLUGIN_NAME,
+        help="Plugin name to register in plugins.js (default: TerminaAdminDebug)",
+    )
     args = parser.parse_args()
-    patch_apk(args.input_apk, args.output_apk, args.plugin)
+    patch_apk(args.input_apk, args.output_apk, args.plugin, plugin_name=args.plugin_name)
     return 0
 
 

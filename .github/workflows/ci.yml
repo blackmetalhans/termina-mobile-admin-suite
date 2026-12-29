@@ -26,8 +26,13 @@ jobs:
       - name: Syntax-check RPG Maker MV plugin
         run: node --check plugins/TerminaAdminDebug.js
 
-      - name: Syntax-check Python scripts
-        run: python -m py_compile scripts/datamine_scanner.py scripts/fast_patch_apk.py
+      - name: Run mocked RPG Maker MV smoke test (F&H1 + Termina)
+        run: node tests/smoke_plugin.js
+
+      - name: Syntax-check & unit-test Python scripts
+        run: |
+          python -m py_compile scripts/datamine_scanner.py scripts/fast_patch_apk.py
+          python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Validate SVG artwork XML
         run: |
@@ -42,7 +47,7 @@ jobs:
 
       - name: Ensure no copyrighted binaries or keystores are tracked
         run: |
-          BAD=$(git ls-files '*.apk' '*.aab' '*.keystore' '*.jks' '*.rpgmvp' '*.ogg' '*.m4a' || true)
+          BAD=$(git ls-files '*.apk' '*.aab' '*.keystore' '*.jks' '*.rpgmvp' '*.rpgmvo' '*.rpgmvm' '*.ogg' '*.m4a' '*.p12' '*.pfx' '*.pem' '*.env' || true)
           if [ -n "$BAD" ]; then
             echo "::error::Forbidden binary/asset files tracked in git:"
             echo "$BAD"

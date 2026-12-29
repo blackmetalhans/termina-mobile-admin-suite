@@ -36,16 +36,16 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
 
 > **Nota técnica (Fix de sprites desaparecidos):** Además de esta suite, el autor parcheó su build personal de Android inyectando los scripts faltantes de la versión de PC para corregir la desaparición de sprites en WebView móvil. Este repositorio solo distribuye herramientas originales y documentación libre de copyright.
 
-### Funcionalidades (`plugins/TerminaAdminDebug.js` v2.0.0)
+### Funcionalidades (`plugins/TerminaAdminDebug.js` v3.0.0 — Dual F&H1 + Termina)
 
 | Pestaña | Qué hace |
 | :--- | :--- |
-| **Estado** | Curación total del grupo, **God Mode**, **No-Clip**, **Velocidad (`1× / 2× / 3×`)**, Guardar en cualquier parte, Teleport (`CE 347`), salto al **Hexen (`Mapa 31`)**, **Destrabar Jugador**, **Copiar Snapshot JSON** y Debug nativo (`F9`). |
-| **Tiles / Fix** | **Overlay Canvas en vivo** que dibuja **eventos ocultos/invisibles**, triggers (`Action`, `Player Touch`, `Event Touch`, `Autorun`, `Parallel`) y **mapa de colisiones/tiles bloqueadas** directamente sobre el juego. Incluye **Barra Rápida Flotante**, **Inspector de bloqueos Autorun/Paralelos**, **Borrar Evento**, **Limpiar Intérprete**, **Resetear Self-Switches del mapa** y **Ejecutor de Common Events**. |
-| **Mundo / Fin A** | Control directo de **Afinidades de Dioses** (`Var #261–#266`), **Skin Bibles** (`Switch #1421–#1426` + ítem), **Blood Portals** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`) y **buscador en vivo** sobre todos los switches y variables. |
-| **Hexen / Skills** | Atajo `+50 Soul Stones`, acceso al Hexen y **desbloqueador en vivo** de cualquiera de las 735 skills (incluyendo hechizos de Rher/dioses y skills ocultas/test) para el líder o todo el grupo. |
-| **Mapas / Eventos** | Lista en vivo de los eventos del mapa actual con coordenadas `(x, y)`, **toggles de Self-Switches (`A / B / C / D`)**, teletransporte directo al evento y **Warp por buscador** a cualquiera de los 179 mapas. |
-| **Items / Kit** | **Safe Utility Kit** en un toque y buscador/spawner para **Items, Armas y Armaduras**. |
+| **Estado** | **Chip de Perfil y Escena** autodetectado (`Termina · MAP` / `F&H1 · BATTLE`), Curación total, **God Mode**, **No-Clip**, **Velocidad (`1× / 2× / 3×`)**, Guardar aquí (con aviso del tope de 15 slots en F&H1), Teleport (`CE 347` en Termina), **Hexen (`Mapa 31` en Termina)**, **Destrabar (Tile Segura)**, **↩ Deshacer**, **Herramientas de Combate** (`Ganar Combate` con aviso en jefes con script, `Huir / Abortar`, HP enemigo), **Copiar Snapshot JSON** y Debug nativo (`F9`). |
+| **Tiles / Fix** | **Overlay Canvas DPR-Aware** (**Modo Fluido** por defecto, dirty-check de cámara, se limpia automáticamente al salir del mapa) que dibuja eventos ocultos, triggers y colisiones. Incluye **Barra Rápida**, **Inspector Autorun/Paralelo**, **Borrar Evento**, **Abortar Escena** (con confirmación), **Reset Self-Switches** (con Undo) y **Common Events**. |
+| **Mundo** | Aislado por juego detectado: en **Termina**, botones de 1 toque (**12 Almas de Concursantes**, **Afinidades al tope seguro 2–3**, **6 Skin Bibles**, **8 Mapas Secretos**, **Blood Portals**). En **F&H1**, resolución dinámica por nombre (cero IDs inventados) + mapa cortado `#131`. |
+| **Hexen / Skills** | `+50 Soul Stones` (lookup dinámico en F&H1), salto al Hexen (Termina) y desbloqueador en vivo de skills para líder o grupo. |
+| **Mapas / Eventos** | **Warp con Auto-Spawn Seguro** (ya no te mete dentro de muros en `(8,8)`), lista de eventos con **Self-Switches (`A / B / C / D`)** y buscador global. |
+| **Items / Kit** | **Safe Utility Kit** adaptado al juego y buscador/spawner (`#tad-results` separado para que el teclado Android no pierda foco). |
 
 > **Botón `EN / ES` integrado:** Cambia el idioma del panel en cualquier momento desde la cabecera; la posición del botón flotante y la barra rápida se guardan en `localStorage`.
 

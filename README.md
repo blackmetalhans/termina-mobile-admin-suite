@@ -36,16 +36,16 @@ Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug 
 
 > **Personal Build Note (Missing Sprites Fix):** Prior to building this public toolkit, the author also patched their personal Android build with missing scripts synced from the PC version to resolve sprite-disappearing bugs on mobile WebView. This repo shares only the original, copyright-free tooling and documentation.
 
-### Features (`plugins/TerminaAdminDebug.js` v2.0.0)
+### Features (`plugins/TerminaAdminDebug.js` v3.0.0 — Dual-Game F&H1 + Termina)
 
 | Tab | Capabilities |
 | :--- | :--- |
-| **Status** | Full Heal Party, **God Mode** (continuous HP/MP recovery), **No-Clip**, **Speed (`1× / 2× / 3×`)**, Save Anywhere, Teleport Menu (`CE 347`), Hexen Jump (`Map 31`), **Unstuck Player**, **Copy Snapshot JSON**, Native Debug (`F9`). |
-| **Overlay / Fix** | **Live Canvas Overlay** drawing hidden/invisible events, trigger types (`Action`, `Player Touch`, `Event Touch`, `Autorun`, `Parallel`) & **tile passability grid** right on top of the game screen. Includes **Floating Quick Bar**, **Active Autorun/Parallel Blocker Inspector**, **Erase Event**, **Clear Interpreter**, **Reset Map Self-Switches**, and **Common Event Runner**. |
-| **World / End A** | Direct controls for **God Affinities** (`Var #261–#266`: God of F&H, Alll-mer, Rher, Sylvian, Vinushka, Gro-goroth), **Skin Bibles** (`Switch #1421–#1426` + item grant), **Blood Portal Triggers** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`), and a **live searchable inspector** across all named switches and variables. |
-| **Hexen / Skills** | `+50 Soul Stones` shortcut, Hexen Map `31` jump, and a **live skill unlocker** across all 735 skills (including missing Rher/god/unused skills) for either the leader or full party. |
-| **Maps / Events** | Live list of current map events with coordinates `(x, y)`, **Self-Switch toggles (`A / B / C / D`)**, instant Warp to any event, and searchable **Map Teleport** across all 179 maps. |
-| **Items / Kit** | One-tap **Safe Utility Kit** (Soul Stones, Books of Enlightenment, Matches, Small Keys, Chalk, Bonesaw, Lucky Coins, etc.) plus live searchable **Item / Weapon / Armor spawner**. |
+| **Status** | Auto-detected **Profile & Scene Chip** (`Termina · MAP` / `F&H1 · BATTLE`), Full Heal Party, **God Mode**, **No-Clip**, **Speed (`1× / 2× / 3×`)**, Save Anywhere (with F&H1 15-slot cap note), Teleport (`CE 347` on Termina), Hexen Jump (`Map 31` on Termina), **Smart Unstuck (Safe Tile)**, **↩ Undo**, **Battle Tools** (`Win Battle` with scripted-boss guard, `Flee / Abort`, enemy HP), **Copy Snapshot JSON**, Native Debug (`F9`). |
+| **Overlay / Fix** | **DPR-Aware Live Canvas Overlay** (**Smooth Mode** default: `overlayLabels` off, dirty-state camera key, auto-clears off map!) drawing hidden/invisible events, trigger badges (`Action`, `Player Touch`, `Event Touch`, `Autorun`, `Parallel`) & **tile passability grid**. Includes **Floating Quick Bar**, **Active Autorun/Parallel Blocker Inspector**, **Erase Event**, **Abort Cutscene / Clear Interpreter** (with confirm), **Reset Map Self-Switches** (with Undo), and **Common Event Runner**. |
+| **World** | Strictly isolated by detected game! On **Termina**: one-tap **12 Contestant Souls**, **Max God Affinities (safe cap 2–3)**, **6 Skin Bibles**, **8 Secret / Cut Map Warps**, **Blood Portals**. On **F&H1**: dynamic runtime regex lookup (zero guessed IDs!) + cut NPC map `#131`. Plus searchable inspector across all switches & variables. |
+| **Hexen / Skills** | `+50 Soul Stones` (dynamic lookup on F&H1), Hexen Map `31` jump (Termina), and live skill unlocker for leader or full party. |
+| **Maps / Events** | **Safe Auto-Spawn Warp** (no more hardcoded `(8,8)` wall spawns!), live current map event list with **Self-Switch toggles (`A / B / C / D`)**, and instant Warp. |
+| **Items / Kit** | Profile-aware **Safe Utility Kit** + live searchable **Item / Weapon / Armor spawner** (split `#tad-results` so Android keyboard stays open!). |
 
 > **Built-in `EN / ES` Toggle:** Switch the panel language anytime from the top header; your button position and quick-bar preference persist in `localStorage`.
 

@@ -4,6 +4,47 @@ All notable changes to **Termina Mobile Admin Debug Suite** are documented in th
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-29
+
+### Added
+- **Dual-Game Auto-Detection (`termina` / `fh1` / `generic`)**: inspects `$dataSystem.gameTitle`, switch counts, and map layouts so Termina-specific switches/variables/maps are **never** applied to *Fear & Hunger 1* or other RPG Maker MV titles.
+- **Dynamic F&H1 Lookup**: resolves F&H1 items and God affinity variables at runtime via regex (zero guessed numeric IDs) and displays a port-quirk warning about Chokage's ~15-save-slot cap.
+- **Safe Auto-Spawn Warp Engine**: replaces hardcoded `(8, 8)` transfers with `Scene_Map.onMapLoaded` clamping and spiral passability search (`tilePassCount >= 2`).
+- **In-Memory Undo Snapshot Stack (`↩ Undo`)**: reverts bulk actions (`all-souls`, `max-gods`, `all-bibles`, `reset-map-ss`, `kit`, `unstuck`).
+- **Scene-Aware Controls & Battle Tools**: live profile/scene badge (`Termina · MAP` / `F&H1 · BATTLE`), disables map-only buttons outside `Scene_Map`, adds scripted-boss confirmation on `Win Battle`, **Flee / Abort Battle**, and enemy HP/MP telemetry.
+- **Automated Test Suite (`tests/`)**: mocked RPG Maker MV smoke test (`tests/smoke_plugin.js`) covering Termina/F&H1/Generic + Python `unittest` suite (`tests/test_scripts.py`) wired into GitHub Actions CI.
+
+### Fixed
+- **Overlay Canvas Frozen on Battle/Menu/Title/GameOver**: now auto-clears whenever leaving `Scene_Map` and renders DPR-aware aligned to `#GameCanvas`.
+- **Android WebView Triple-Binding**: single Pointer Events pipeline with `setPointerCapture` + `pointercancel` and viewport clamping on orientation change/resize.
+- **Search Keyboard Dismissal on Android**: separated `<input>` from `#tad-results` (80ms debounce) so IME focus stays locked while typing.
+- **Termina God Affinity Cap**: aligned `max-gods` preset to safe per-god caps (`Sylvian: 2`, others `3`) instead of forcing `5`.
+- **`fast_patch_apk.py` & `patch_apk.ps1`**: auto-detect `assets/www/` vs `www/`, handle BOM/CRLF/empty array/trailing commas, re-enable `"status":false`, strip `META-INF` signatures safely, reject same-path input/output, and enforce `$LASTEXITCODE` + no-BOM UTF-8 in PowerShell.
+- **`datamine_scanner.py`**: added `--game auto|fh1|termina`, word-bounded regexes (zero false positives on `Old Coin`, `Empty Scroll`, `Cutlass`, `Gold`, `Temple`), and safe UTF-8/JSON handling.
+
+## [2.2.0] - 2026-12-29
+
+### Added
+- **One-Tap Highlights in World Tab:**
+  - `✦ All Contestant Souls (12)` (verified switches `493`–`500`, `734`–`737`).
+  - `✦ Max God Affinities (5)` (`vars 261–266`).
+  - `✦ All Skin Bibles (6)` (`sw 1421–1426` + items).
+  - **8 Secret / Cut Map Warps** (`Hexen Room #31`, `Sewers Backrooms #97`, `Devils Island #112`, `Pocketcat Room #150`, `Pocketcat 2 #153`, `Otherside Test #178`, `Church L2 OLD #45`, `Testmap #6`).
+- **Smart `Unstuck`**: spiral passability search (`findNearestPassableTile(x, y, 6)`) moves the player off blocked `X` tiles instead of only re-centering.
+
+### Changed
+- **Smooth Mode Overlay Performance**: `drawLiveOverlay()` now skips redundant redraws using a dirty-state camera/map/player key (`_ovKey`), throttles to every 10 frames (force refresh every 60), and defaults `overlayLabels` to `false` (toggle ON anytime for screenshots).
+- Bumped UI header & status badge to `v2.2.0`.
+
+## [2.1.0] - 2026-12-29
+
+### Added
+- **Win Battle (`⚔ Win Battle / Ganar Combate`)** button to finish active encounters cleanly for testing and screenshot capture.
+
+### Fixed
+- **Android WebView Touch Handling**: added `touchstart`/`touchend` + `click` fallback with `280ms` debounce and `z-index: 2147483647`.
+- **Landscape Tab Bar Collapse**: added `flex-shrink: 0` on `#tad-header`/`#tad-tabs` and `min-height: 0` on `#tad-body`.
+
 ## [2.0.0] - 2026-12-29
 
 ### Added
