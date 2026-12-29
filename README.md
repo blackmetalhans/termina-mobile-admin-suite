@@ -58,6 +58,9 @@ Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug 
 <p align="center">
   <img src="./docs/screenshots/03_live_overlay_triggers.png" alt="Live Trigger, Hidden Event and Passability Grid Overlay on Android" width="99%"/>
 </p>
+<p align="center">
+  <img src="./docs/screenshots/04_live_demo.gif" alt="Live Android Gameplay Demo — Termina Mobile Admin Debug Suite" width="85%"/>
+</p>
 
 ### Safe Debugging Guidelines (Avoiding Softlocks)
 

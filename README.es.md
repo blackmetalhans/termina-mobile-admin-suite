@@ -58,6 +58,9 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
 <p align="center">
   <img src="./docs/screenshots/03_live_overlay_triggers.png" alt="Overlay en vivo de Triggers, Eventos Ocultos y Colisiones en Android" width="99%"/>
 </p>
+<p align="center">
+  <img src="./docs/screenshots/04_live_demo.gif" alt="Demo animada en vivo en Android — Termina Mobile Admin Debug Suite" width="85%"/>
+</p>
 
 ### Buenas Prácticas para Evitar Softlocks
 
