@@ -449,7 +449,7 @@
       }
       #tad-panel.open { display: flex; }
       #tad-header {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px;
         padding: 9px 12px; background: linear-gradient(90deg,#1e1118,#100c17);
         border-bottom: 1px solid rgba(201,169,97,0.4);
       }
@@ -463,7 +463,7 @@
       }
       #tad-close { border-color: #8b1e24; background: #2d1217; font-size: 17px; }
       #tad-tabs {
-        display: flex; gap: 4px; padding: 6px 8px; background: #0c0911;
+        display: flex; flex-shrink: 0; gap: 4px; padding: 6px 8px; background: #0c0911;
         border-bottom: 1px solid rgba(201,169,97,0.25); overflow-x: auto;
       }
       .tad-tab {
@@ -472,7 +472,7 @@
         font-size: 12.5px; font-weight: 600; cursor: pointer;
       }
       .tad-tab.active { background: #3f1821; border-color: #c9a961; color: #fff6de; }
-      #tad-body { flex: 1 1 auto; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
+      #tad-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
       .tad-grid {
         display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-bottom: 10px;
       }
