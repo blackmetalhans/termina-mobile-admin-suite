@@ -220,21 +220,45 @@
     $gamePlayer.setMoveSpeed(STATE.speedLevel === 2 ? 6 : (STATE.speedLevel === 1 ? 5 : 4));
   }
 
+  function findNearestPassableTile(sx, sy, maxR) {
+    if (!$gameMap) return null;
+    const ok = (tx, ty) => $gameMap.isValid(tx, ty) && [2, 4, 6, 8].some((d) => $gameMap.isPassable(tx, ty, d));
+    if (ok(sx, sy)) return { x: sx, y: sy, moved: false };
+    for (let r = 1; r <= maxR; r++) {
+      for (let dx = -r; dx <= r; dx++) {
+        for (let dy = -r; dy <= r; dy++) {
+          if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+          const tx = sx + dx;
+          const ty = sy + dy;
+          if (ok(tx, ty)) return { x: tx, y: ty, moved: true };
+        }
+      }
+    }
+    return null;
+  }
+
   function unstuckPlayer() {
     if (!inGame()) return;
     try {
       if ($gameMap._interpreter) $gameMap._interpreter.clear();
       if ($gameMessage) $gameMessage.clear();
+      let movedMsg = "";
       if ($gamePlayer) {
         $gamePlayer._moveRouteForcing = false;
         $gamePlayer._waitCount = 0;
         $gamePlayer._through = STATE.noClip;
-        $gamePlayer.center($gamePlayer.x, $gamePlayer.y);
+        const safe = findNearestPassableTile($gamePlayer.x, $gamePlayer.y, 6);
+        if (safe && safe.moved) {
+          $gamePlayer.locate(safe.x, safe.y);
+          movedMsg = ` → (${safe.x}, ${safe.y})`;
+        } else {
+          $gamePlayer.center($gamePlayer.x, $gamePlayer.y);
+        }
       }
       if (SceneManager._scene && SceneManager._scene._messageWindow) {
         SceneManager._scene._messageWindow.terminateMessage();
       }
-      notify(STATE.lang === "es" ? "Jugador destrabado" : "Player unstuck!");
+      notify((STATE.lang === "es" ? "Jugador destrabado" : "Player unstuck!") + movedMsg);
     } catch (e) {
       notify("Err: " + e.message);
     }
