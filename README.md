@@ -35,15 +35,18 @@ Because mobile WebView builds lack a physical `F9` key for RPG Maker MV's debug 
 
 > **Personal Build Note (Missing Sprites Fix):** Prior to building this public toolkit, the author also patched their personal Android build with missing scripts synced from the PC version to resolve sprite-disappearing bugs on mobile WebView. This repo shares only the original, copyright-free tooling and documentation.
 
-### Features (`plugins/TerminaAdminDebug.js`)
+### Features (`plugins/TerminaAdminDebug.js` v2.0.0)
 
 | Tab | Capabilities |
 | :--- | :--- |
-| **Status** | Full Heal Party, **God Mode** (continuous HP/MP recovery), **No-Clip**, **Speed (`1× / 2× / 3×`)**, Save Anywhere, Teleport Menu (`CE 347`), Hexen Jump (`Map 31`), Native Debug trigger (`F9`). |
-| **World / End A** | Direct controls for **God Affinities** (`Var #261–#266`: God of F&H, Alll-mer, Rher, Sylvian, Vinushka, Gro-goroth), **Skin Bibles** (`Switch #1421–#1426` + item grant), **Blood Portal Triggers** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`), and a **live searchable inspector** across all named switches and variables (`telectro`, `logic`, `moonscorch`, `ending`, etc.). |
+| **Status** | Full Heal Party, **God Mode** (continuous HP/MP recovery), **No-Clip**, **Speed (`1× / 2× / 3×`)**, Save Anywhere, Teleport Menu (`CE 347`), Hexen Jump (`Map 31`), **Unstuck Player**, **Copy Snapshot JSON**, Native Debug (`F9`). |
+| **Overlay / Fix** | **Live Canvas Overlay** drawing hidden/invisible events, trigger types (`Action`, `Player Touch`, `Event Touch`, `Autorun`, `Parallel`) & **tile passability grid** right on top of the game screen. Includes **Floating Quick Bar**, **Active Autorun/Parallel Blocker Inspector**, **Erase Event**, **Clear Interpreter**, **Reset Map Self-Switches**, and **Common Event Runner**. |
+| **World / End A** | Direct controls for **God Affinities** (`Var #261–#266`: God of F&H, Alll-mer, Rher, Sylvian, Vinushka, Gro-goroth), **Skin Bibles** (`Switch #1421–#1426` + item grant), **Blood Portal Triggers** (`Switch #1165, #1166, #1168, #1173, #1178, #1219`), and a **live searchable inspector** across all named switches and variables. |
 | **Hexen / Skills** | `+50 Soul Stones` shortcut, Hexen Map `31` jump, and a **live skill unlocker** across all 735 skills (including missing Rher/god/unused skills) for either the leader or full party. |
 | **Maps / Events** | Live list of current map events with coordinates `(x, y)`, **Self-Switch toggles (`A / B / C / D`)**, instant Warp to any event, and searchable **Map Teleport** across all 179 maps. |
 | **Items / Kit** | One-tap **Safe Utility Kit** (Soul Stones, Books of Enlightenment, Matches, Small Keys, Chalk, Bonesaw, Lucky Coins, etc.) plus live searchable **Item / Weapon / Armor spawner**. |
+
+> **Built-in `EN / ES` Toggle:** Switch the panel language anytime from the top header; your button position and quick-bar preference persist in `localStorage`.
 
 <img src="./assets/divider.svg" alt="" width="100%"/>
 
