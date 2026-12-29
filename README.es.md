@@ -69,7 +69,15 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
    ```
 3. Abre el juego y toca el botón flotante **`⚙`** arriba a la derecha.
 
-### Opción B — Script Patcher Android (`scripts/patch_apk.ps1`)
+### Opción B — Parcheador Rápido Multiplataforma (Recomendado, sin `apktool`)
+Parte de tu propia copia legal del port Android (p. ej. **[releases de `Chokage/Fear-and-Hunger-2-Termina-Mobile`](https://github.com/Chokage/Fear-and-Hunger-2-Termina-Mobile/releases)**) e inyecta `TerminaAdminDebug.js` por streaming en ~2 minutos sin descomprimir 1.4 GB:
+
+```bash
+python scripts/fast_patch_apk.py /ruta/a/termina.apk /ruta/a/termina_unsigned.apk
+java -jar uber-apk-signer.jar -a /ruta/a/termina_unsigned.apk
+```
+
+### Opción C — Script Automatizado Windows (`scripts/patch_apk.ps1`)
 > **Requisitos:** `apktool`, `zipalign`, `apksigner`, `keytool` (JDK + Android SDK Build-Tools) y `adb` (opcional para respaldar partidas/instalar).
 
 ```powershell

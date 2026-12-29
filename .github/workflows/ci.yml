@@ -26,8 +26,8 @@ jobs:
       - name: Syntax-check RPG Maker MV plugin
         run: node --check plugins/TerminaAdminDebug.js
 
-      - name: Syntax-check datamine scanner
-        run: python -m py_compile scripts/datamine_scanner.py
+      - name: Syntax-check Python scripts
+        run: python -m py_compile scripts/datamine_scanner.py scripts/fast_patch_apk.py
 
       - name: Validate SVG artwork XML
         run: |

@@ -93,7 +93,15 @@ termina-mobile-admin-suite/
    ```
 3. Launch the game and tap the draggable **`⚙`** button in the top-right corner.
 
-### Option B — Android APK Patcher (`scripts/patch_apk.ps1`)
+### Option B — Fast Cross-Platform Patcher (Recommended, No `apktool`)
+Start from your own legal copy of the Android port (e.g. **[`Chokage/Fear-and-Hunger-2-Termina-Mobile` releases](https://github.com/Chokage/Fear-and-Hunger-2-Termina-Mobile/releases)**), then stream-inject `TerminaAdminDebug.js` in ~2 minutes without unpacking 1.4 GB:
+
+```bash
+python scripts/fast_patch_apk.py /path/to/termina.apk /path/to/termina_unsigned.apk
+java -jar uber-apk-signer.jar -a /path/to/termina_unsigned.apk
+```
+
+### Option C — Windows Automated PowerShell Helper (`scripts/patch_apk.ps1`)
 > **Requirements:** `apktool`, `zipalign`, `apksigner`, `keytool` (JDK + Android SDK Build-Tools), and `adb` (optional for save backup/install).
 
 ```powershell
