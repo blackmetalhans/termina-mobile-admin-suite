@@ -55,6 +55,9 @@ Como en Android/WebView no existe una tecla `F9` física para abrir el menú de 
   <img src="./docs/screenshots/01_title_fab.png" alt="Botón flotante Admin en pantalla de título" width="49%"/>
   <img src="./docs/screenshots/02_admin_panel_es.png" alt="Panel táctil Termina Admin Debug abierto en español" width="49%"/>
 </p>
+<p align="center">
+  <img src="./docs/screenshots/03_live_overlay_triggers.png" alt="Overlay en vivo de Triggers, Eventos Ocultos y Colisiones en Android" width="99%"/>
+</p>
 
 ### Buenas Prácticas para Evitar Softlocks
 
