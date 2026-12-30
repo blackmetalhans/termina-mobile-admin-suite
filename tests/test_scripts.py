@@ -42,6 +42,8 @@ class TestFastPatchApk(unittest.TestCase):
             td = Path(tmp)
             plugin = td / "TerminaAdminDebug.js"
             plugin.write_text("// test plugin", encoding="utf-8")
+            perf_plugin = td / "FungerMobilePerf.js"
+            perf_plugin.write_text("// perf plugin", encoding="utf-8")
 
             for prefix in ("assets/www/", "www/"):
                 in_apk = td / f"in_{prefix.replace('/', '_')}.apk"
@@ -56,13 +58,21 @@ class TestFastPatchApk(unittest.TestCase):
                     info.compress_type = zipfile.ZIP_STORED
                     zf.writestr(info, b"oggdata")
 
-                fpa.patch_apk(in_apk, out_apk, plugin)
+                fpa.patch_apk(
+                    in_apk,
+                    out_apk,
+                    plugin,
+                    extra_plugins=[(perf_plugin, "FungerMobilePerf")],
+                )
                 with zipfile.ZipFile(out_apk, "r") as zf:
                     names = zf.namelist()
                     self.assertNotIn("META-INF/MANIFEST.MF", names)
                     self.assertNotIn("META-INF/CERT.SF", names)
                     self.assertIn("META-INF/services/keep.txt", names)
                     self.assertIn(f"{prefix}js/plugins/TerminaAdminDebug.js", names)
+                    self.assertIn(f"{prefix}js/plugins/FungerMobilePerf.js", names)
+                    pjs = zf.read(f"{prefix}js/plugins.js").decode("utf-8")
+                    self.assertIn('"name":"FungerMobilePerf"', pjs)
                     self.assertEqual(zf.getinfo(f"{prefix}audio/test.ogg").compress_type, zipfile.ZIP_STORED)
 
                 with self.assertRaises(ValueError):

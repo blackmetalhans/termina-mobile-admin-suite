@@ -8,7 +8,9 @@ const path = require("path");
 const vm = require("vm");
 
 const pluginPath = path.resolve(__dirname, "..", "plugins", "TerminaAdminDebug.js");
+const perfPluginPath = path.resolve(__dirname, "..", "plugins", "FungerMobilePerf.js");
 const pluginSrc = fs.readFileSync(pluginPath, "utf8");
+const perfPluginSrc = fs.readFileSync(perfPluginPath, "utf8");
 
 function makeMockEl(tag) {
   const listeners = {};
@@ -45,6 +47,9 @@ function makeMockEl(tag) {
 
 function runProfile(label, dataSystem, dataMapInfos, expectedProfile) {
   const els = {};
+  let lightCalls = 0;
+  const lightmaskCtor = function Lightmask() {};
+  lightmaskCtor.prototype.update = function () { lightCalls += 1; };
   const sandbox = {
     console,
     Date,
@@ -55,6 +60,7 @@ function runProfile(label, dataSystem, dataMapInfos, expectedProfile) {
     Array,
     Boolean,
     RegExp,
+    PIXI: { settings: { RESOLUTION: 3 } },
     setTimeout: () => 1,
     clearTimeout: () => {},
     localStorage: { getItem: () => null, setItem: () => {} },
@@ -67,7 +73,8 @@ function runProfile(label, dataSystem, dataMapInfos, expectedProfile) {
       getElementById: (id) => els[id] || null,
       addEventListener() {},
     },
-    Graphics: { width: 816, height: 624, frameCount: 0 },
+    Graphics: { width: 816, height: 624, frameCount: 0, _renderer: { resolution: 3 }, _updateRenderer() {} },
+    Lightmask: lightmaskCtor,
     PluginManager: { parameters: () => ({}) },
     Scene_Map: function Scene_Map() {},
     Scene_Battle: function Scene_Battle() {},
@@ -131,10 +138,19 @@ function runProfile(label, dataSystem, dataMapInfos, expectedProfile) {
   sandbox.window.prompt = () => null;
   sandbox.SceneManager._scene = new sandbox.Scene_Map();
 
+  vm.runInNewContext(perfPluginSrc, sandbox, { filename: "FungerMobilePerf.js" });
   vm.runInNewContext(pluginSrc, sandbox, { filename: "TerminaAdminDebug.js" });
 
+  assert.ok(sandbox.window.FungerMobilePerf, `[${label}] FungerMobilePerf API missing`);
+  assert.strictEqual(sandbox.PIXI.settings.RESOLUTION, 1, `[${label}] DPR cap failed`);
+  const lm = new sandbox.Lightmask();
+  sandbox.Graphics.frameCount = 1;
+  lm.update();
+  lm.update();
+  assert.strictEqual(lightCalls, 1, `[${label}] Lightmask interval throttling failed`);
+
   assert.ok(sandbox.window.TerminaAdmin, `[${label}] TerminaAdmin API missing`);
-  assert.strictEqual(sandbox.window.TerminaAdmin.version, "3.1.0", `[${label}] unexpected version`);
+  assert.strictEqual(sandbox.window.TerminaAdmin.version, "3.2.0", `[${label}] unexpected version`);
   assert.strictEqual(sandbox.window.TerminaAdmin.detectProfile(), expectedProfile, `[${label}] wrong profile`);
   const snap = JSON.parse(sandbox.window.TerminaAdmin.snapshot());
   assert.strictEqual(snap.profile, expectedProfile, `[${label}] snapshot profile mismatch`);
@@ -150,8 +166,15 @@ runProfile(
 
 runProfile(
   "F&H1",
-  { gameTitle: "Fear & Hunger", switches: new Array(1200).fill(""), variables: new Array(600).fill("") },
-  Object.assign(new Array(145).fill(null), { 131: { id: 131, name: "person" } }),
+  { gameTitle: "Fear & Hunger", switches: new Array(3601).fill(""), variables: new Array(451).fill("") },
+  Object.assign(new Array(187).fill(null), { 61: { id: 61, name: "Hexen" }, 131: { id: 131, name: "person" } }),
+  "fh1"
+);
+
+runProfile(
+  "F&H1 Renamed Title Fallback",
+  { gameTitle: "Funger Port", switches: new Array(3601).fill(""), variables: Object.assign(new Array(451).fill(""), { 162: "Affinity_Gro-goroth" }) },
+  Object.assign(new Array(187).fill(null), { 61: { id: 61, name: "Hexen" } }),
   "fh1"
 );
 

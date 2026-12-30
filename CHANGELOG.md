@@ -4,6 +4,25 @@ All notable changes to **Termina Mobile Admin Debug Suite** are documented in th
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [3.2.0] - 2026-12-29
+
+### Added
+- **Thin Mobile Performance Shield (`plugins/FungerMobilePerf.js` v1.0.0)** + `--with-perf` flag in `scripts/fast_patch_apk.py`:
+  - Locks `PIXI.settings.RESOLUTION = 1` & renderer resolution on high-DPR mobile WebViews.
+  - Binds `webglcontextlost` / `webglcontextrestored` recovery hooks cleanly.
+  - Frame-gates `TerraxLighting.js` `Lightmask.prototype.update` (`1..6` frames, default `2` = 30 Hz) and suppresses duplicate same-frame mask rebuilds.
+  - Live toggles in `Overlay / Fix` tab for shaders (`FilterController.js`), fog overlays (`VE_FogAndOverlay.js`), lighting skip interval, and 1:1 DPR cap.
+- **Full F&H1 Android Support (`plugins/TerminaAdminDebug.js` v3.2.0)**:
+  - Unlocks `Map #61 ('Hexen')` jump with safe spawn `(8, 7)` + **`Return Bookmark`** button and `clearScreenTintsAndFogs()` on map warp.
+  - Exact verified god affinity IDs (`V162..V165`: Gro-goroth, Sylvian, Alll-mer, Depths).
+  - Expanded F&H1 `Full Heal` to reset `V27 HUNGER`, `V106 TempHUNGER`, `V138..150`, `V230..250`, `V399 fear_mind`, Hunger/Fear states (`39..48`), Panophobia (`67`), and limb/bleed/infection states (`3,4,5,14,19,31,55,56`).
+  - Quick items (`Empty scroll #88`, `Quill #87`, `Enlightenment #40`, `Soul stone #115`, `Lucky coin #201`, `Torch #5` + `V398 TORCH_TIMER`) and Common Events (`CE 84/85/86`).
+  - Structural F&H1 profile fallback (`$dataMapInfos[61]` / `$dataSystem.variables[162]`) when ports rename `gameTitle`.
+- **Termina Missing Souls, Chambara / Tormented One & `<Global Meta>` Fixes**:
+  - Updated `✦ All Contestant Souls` to cover all **14** contestants (`493..500`, `734..739` — adding **Tanaka #738** and **Pav #739**) plus ancient/Tormented souls (`1064, 1147, 1151, 1181..1184`) and soul items (`126..130`).
+  - Added one-tap **`🔥 Tormented One / Chambara (#1151)`** and **`⛓ Fix Chains of Torment (#799)`** unlocking the full Chambara Hexen branch (`SW 1064/1147/1151/1183/1977/2023/2024/2025/2026` + `Skill #799`).
+  - Persisted `✦ Unlock NG+ Global Meta` directly through `Olivia_MetaControls` (`processMetaChange`, `ConfigManager.loadMetaSwitchesVariables(0)`, `ConfigManager.save()`).
+
 ## [3.1.0] - 2026-12-29
 
 ### Added

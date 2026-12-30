@@ -98,7 +98,13 @@ def register_plugin(plugins_js_bytes: bytes, plugin_name: str = DEFAULT_PLUGIN_N
     return updated.encode("utf-8"), True
 
 
-def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path, plugin_name: str = DEFAULT_PLUGIN_NAME) -> None:
+def patch_apk(
+    in_apk: Path,
+    out_apk: Path,
+    plugin_src: Path,
+    plugin_name: str = DEFAULT_PLUGIN_NAME,
+    extra_plugins: list[tuple[Path, str]] | None = None,
+) -> None:
     if not in_apk.is_file():
         raise FileNotFoundError(f"Input APK not found: {in_apk}")
     if not plugin_src.is_file():
@@ -106,18 +112,23 @@ def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path, plugin_name: str = 
     if in_apk.resolve() == out_apk.resolve():
         raise ValueError("Output APK path must be different from input APK path.")
 
-    plugin_bytes = plugin_src.read_bytes()
+    plugins_to_inject: list[tuple[Path, str]] = [(plugin_src, plugin_name)]
+    for ep_path, ep_name in (extra_plugins or []):
+        if not ep_path.is_file():
+            raise FileNotFoundError(f"Extra plugin file not found: {ep_path}")
+        plugins_to_inject.append((ep_path, ep_name))
+
     out_apk.parent.mkdir(parents=True, exist_ok=True)
 
     copied = 0
     stripped = 0
-    registered = False
-    replaced_plugin = False
+    registered_names: list[str] = []
+    replaced_plugins: list[str] = []
     found_plugins_js = False
 
     with zipfile.ZipFile(in_apk, "r") as zin:
         prefix = detect_www_prefix(zin.namelist())
-        plugin_rel_path = f"{prefix}js/plugins/{plugin_name}.js"
+        rel_targets = {f"{prefix}js/plugins/{pname}.js": (psrc, pname) for psrc, pname in plugins_to_inject}
         plugins_js_path = f"{prefix}js/plugins.js"
 
         with zipfile.ZipFile(out_apk, "w", allowZip64=True) as zout:
@@ -125,13 +136,16 @@ def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path, plugin_name: str = 
                 if is_old_signature(info.filename):
                     stripped += 1
                     continue
-                if info.filename == plugin_rel_path:
-                    replaced_plugin = True
+                if info.filename in rel_targets:
+                    replaced_plugins.append(rel_targets[info.filename][1])
                     continue
                 data = zin.read(info.filename)
                 if info.filename == plugins_js_path:
                     found_plugins_js = True
-                    data, registered = register_plugin(data, plugin_name=plugin_name)
+                    for _, pname in plugins_to_inject:
+                        data, did = register_plugin(data, plugin_name=pname)
+                        if did:
+                            registered_names.append(pname)
                 new_info = zipfile.ZipInfo(info.filename, date_time=info.date_time)
                 new_info.compress_type = info.compress_type
                 new_info.external_attr = info.external_attr
@@ -142,14 +156,15 @@ def patch_apk(in_apk: Path, out_apk: Path, plugin_src: Path, plugin_name: str = 
             if not found_plugins_js:
                 raise RuntimeError(f"Expected {plugins_js_path} was not processed.")
 
-            plugin_info = zipfile.ZipInfo(plugin_rel_path)
-            plugin_info.compress_type = zipfile.ZIP_DEFLATED
-            plugin_info.external_attr = 0o644 << 16
-            zout.writestr(plugin_info, plugin_bytes)
+            for rel_path, (psrc, _) in rel_targets.items():
+                plugin_info = zipfile.ZipInfo(rel_path)
+                plugin_info.compress_type = zipfile.ZIP_DEFLATED
+                plugin_info.external_attr = 0o644 << 16
+                zout.writestr(plugin_info, psrc.read_bytes())
 
     print(f"[OK] Patched APK written to: {out_apk}")
     print(f"     Layout detected: {prefix} | Entries copied: {copied} | META-INF stripped: {stripped}")
-    print(f"     plugins.js updated: {registered} | plugin overwritten: {replaced_plugin}")
+    print(f"     plugins.js registered: {registered_names} | overwritten: {replaced_plugins}")
     print(f"     Next step: java -jar uber-apk-signer.jar -a \"{out_apk}\"")
     print("     (If using apksigner directly, run `zipalign -p -f 4` BEFORE signing.)")
 
@@ -165,15 +180,30 @@ def main() -> int:
         "--plugin",
         type=Path,
         default=repo_root / "plugins" / "TerminaAdminDebug.js",
-        help="Path to TerminaAdminDebug.js (defaults to repo plugins/TerminaAdminDebug.js)",
+        help="Path to primary plugin (defaults to repo plugins/TerminaAdminDebug.js)",
     )
     parser.add_argument(
         "--plugin-name",
         default=DEFAULT_PLUGIN_NAME,
         help="Plugin name to register in plugins.js (default: TerminaAdminDebug)",
     )
+    parser.add_argument(
+        "--extra-plugin",
+        type=Path,
+        action="append",
+        default=[],
+        help="Additional thin JS plugin path to inject (uses file stem as plugin name). Can be repeated.",
+    )
+    parser.add_argument(
+        "--with-perf",
+        action="store_true",
+        help="Automatically include repo plugins/FungerMobilePerf.js alongside the primary plugin.",
+    )
     args = parser.parse_args()
-    patch_apk(args.input_apk, args.output_apk, args.plugin, plugin_name=args.plugin_name)
+    extras: list[tuple[Path, str]] = [(p, p.stem) for p in args.extra_plugin]
+    if args.with_perf:
+        extras.append((repo_root / "plugins" / "FungerMobilePerf.js", "FungerMobilePerf"))
+    patch_apk(args.input_apk, args.output_apk, args.plugin, plugin_name=args.plugin_name, extra_plugins=extras)
     return 0
 
 

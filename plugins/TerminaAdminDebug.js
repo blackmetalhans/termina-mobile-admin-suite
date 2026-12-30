@@ -1,11 +1,11 @@
 //=============================================================================
-// TerminaAdminDebug.js — Dual-Game Mobile Admin & Debug Suite (v3.1.0)
+// TerminaAdminDebug.js — Dual-Game Mobile Admin & Debug Suite (v3.2.0)
 // For Fear & Hunger 1 & Fear & Hunger 2: Termina (Android / RPG Maker MV)
 // License: MIT (community plugin; contains zero copyrighted game assets)
-// Compatible with ABYSS_GrimoireMenu.js, TY_FnHHexenMenu.js & TY_ModLoader.js
+// Compatible with ABYSS_GrimoireMenu.js, TY_FnHHexenMenu.js, TY_ModLoader.js & FungerMobilePerf.js
 //=============================================================================
 /*:
- * @plugindesc v3.1.0 Dual-game touch-friendly Admin & Debug Suite for Android (F&H1 + Termina auto-detect, 1-tap NG+ & Ending A/B/C cutscenes, Backspace fix + Clear button, Live Overlay, Undo Stack, Safe Warp, EN/ES).
+ * @plugindesc v3.2.0 Dual-game touch-friendly Admin & Debug Suite for Android (F&H1 full Hexen/Survival/Scroll tools + exact V162-165, Termina NG+ Global Meta persistence + Chains/Rher fixes, Mobile Perf controls, Tint/Fog safe warp + Return Bookmark, EN/ES).
  * @author Punkito (blackmetalhans) — Community Mod
  *
  * @param ButtonLabel
@@ -39,7 +39,7 @@
   "use strict";
 
   const PLUGIN_NAME = "TerminaAdminDebug";
-  const VERSION = "3.1.0";
+  const VERSION = "3.2.0";
   const PREFS_KEY = "termina_admin_debug_prefs_v3";
   const LEGACY_PREFS_KEY = "termina_admin_debug_prefs_v2";
   const params = (typeof PluginManager !== "undefined" && PluginManager.parameters)
@@ -100,6 +100,17 @@
         { id: 735, label: "Hunter (August)" },
         { id: 736, label: "Chef (Henryk)" },
         { id: 737, label: "Mobster (Caligura)" },
+        { id: 738, label: "Salaryman (Tanaka)" },
+        { id: 739, label: "Lieutenant (Pav)" },
+      ],
+      specialSoulSwitches: [
+        { id: 1151, label: "Tormented One (Chambara)" },
+        { id: 1147, label: "Tormented One Soul" },
+        { id: 1064, label: "New God: Tormented One" },
+        { id: 1181, label: "Domination Soul" },
+        { id: 1182, label: "Endless Soul" },
+        { id: 1183, label: "Tormented Soul" },
+        { id: 1184, label: "Enlightened Soul" },
       ],
       secretMaps: [
         { id: 31, label: "Hexen Room", x: 8, y: 8 },
@@ -125,37 +136,66 @@
       shortName: "F&H1",
       hasContestantSouls: false,
       hasBloodPortals: false,
-      hasHexenMap: false,
-      hexenMapId: null,
-      hexenSpawn: null,
+      hasHexenMap: true,
+      hexenMapId: 61,
+      hexenSpawn: { x: 8, y: 7 },
       teleportCommonEventId: null,
-      soulStoneItemId: null, // Dynamic lookup via regex
-      godAffinityVars: [],   // Dynamic lookup via regex (zero guessed IDs)
+      soulStoneItemId: 115,
+      godAffinityVars: [
+        { id: 162, label: "Gro-goroth", max: 3 },
+        { id: 163, label: "Sylvian", max: 3 },
+        { id: 164, label: "Alll-mer", max: 2 },
+        { id: 165, label: "God of the Depths", max: 2 },
+      ],
       godAffinityMatchers: [
-        { label: "Gro-goroth", pattern: /gro-?goroth/i, max: 3 },
-        { label: "Sylvian", pattern: /sylvian/i, max: 3 },
-        { label: "God of the Depths", pattern: /depths/i, max: 2 },
-        { label: "Alll-mer", pattern: /alll?-?mer/i, max: 1 },
+        { label: "Gro-goroth", pattern: /^Affinity_Gro-?goroth$/i, max: 3 },
+        { label: "Sylvian", pattern: /^Affinity_Sylvian$/i, max: 3 },
+        { label: "Alll-mer", pattern: /^Affinity_Alll?-?mer$/i, max: 2 },
+        { label: "God of the Depths", pattern: /^Affinity_depths$/i, max: 2 },
       ],
       skinBibleSwitches: [],
       portalSwitches: [],
       contestantSoulSwitches: [],
       secretMaps: [
+        { id: 61, label: "Hexen Room", x: 8, y: 7 },
         { id: 131, label: "Cut NPC Map (Person)" },
+        { id: 160, label: "The Void" },
+        { id: 185, label: "The Void 2" },
       ],
-      utilityKit: [],
+      utilityKit: [
+        [40, 10],  // Book of enlightenment
+        [88, 5],   // Empty scroll
+        [87, 3],   // Quill
+        [115, 20], // Soul stone
+        [201, 20], // Lucky coin
+        [5, 15],   // Torch
+      ],
       utilityKitMatchers: [
         { pattern: /^book of enlightenment$/i, qty: 10 },
         { pattern: /^empty scroll$/i, qty: 5 },
+        { pattern: /^quill$/i, qty: 3 },
         { pattern: /^soul stone$/i, qty: 20 },
         { pattern: /^blue vial$/i, qty: 20 },
         { pattern: /^lucky coin$/i, qty: 20 },
         { pattern: /^torch$/i, qty: 15 },
       ],
-      storyRegex: /(mahabre|ma'habre|legarde|le'garde|nas'hrah|d'arce|enki|cahara|ragnvaldr|depths|gro-goroth|sylvian|alll-mer|ending|affinity|hexen|crow|void|pocketcat)/i,
+      quickItems: [
+        { id: 88, label: "Empty Scroll", qty: 5 },
+        { id: 87, label: "Quill", qty: 3 },
+        { id: 40, label: "Enlightenment", qty: 5 },
+        { id: 115, label: "Soul Stone", qty: 10 },
+        { id: 201, label: "Lucky Coin", qty: 10 },
+        { id: 5, label: "Torch", qty: 10 },
+      ],
+      quickCes: [
+        { id: 84, label: "Empty Scroll (Prompt)" },
+        { id: 85, label: "Empty Scroll GIVE" },
+        { id: 86, label: "Empty Scroll TEACH" },
+      ],
+      storyRegex: /(mahabre|ma'habre|legarde|le'garde|nas'hrah|d'arce|enki|cahara|ragnvaldr|depths|gro-goroth|sylvian|alll-mer|ending|affinity|hexen|crow|void|pocketcat|hunger|torch|fear_mind)/i,
       portQuirksWarning: {
-        en: "F&H1 Android port note: avoid saving past slot 15 (save cap bug). Minimize app switching to reduce focus-loss crashes.",
-        es: "Nota port F&H1 Android: evita guardar sobre el slot 15 (bug de límite). Evita cambiar de app para reducir crashes.",
+        en: "F&H1 Android port note: avoid saving past slot 15 (save cap bug). F&H1 Hexen (Map 61) has no built-in exit trigger — use 'Return Bookmark' after warping.",
+        es: "Nota port F&H1 Android: evita guardar sobre el slot 15 (bug de límite). El Hexen de F&H1 (Mapa 61) no tiene salida propia — usa 'Volver al Mapa Anterior' al terminar.",
       },
     },
 
@@ -185,6 +225,7 @@
     if (typeof $dataSystem === "undefined" || !$dataSystem) return GAME_PROFILES.generic;
     const title = String($dataSystem.gameTitle || "").toLowerCase();
     const swCount = Array.isArray($dataSystem.switches) ? $dataSystem.switches.length : 0;
+    const vars = Array.isArray($dataSystem.variables) ? $dataSystem.variables : [];
     const mapInfos = (typeof $dataMapInfos !== "undefined" && Array.isArray($dataMapInfos)) ? $dataMapInfos : [];
     if (/termina/.test(title)) return GAME_PROFILES.termina;
     if (/fear\s*&\s*hunger|fear\s+and\s+hunger/.test(title) && !/termina|\b2\b/.test(title)) {
@@ -192,6 +233,10 @@
     }
     const map31 = mapInfos[31];
     if (map31 && /hexen/i.test(String(map31.name || ""))) return GAME_PROFILES.termina;
+    const map61 = mapInfos[61];
+    if ((map61 && /^hexen$/i.test(String(map61.name || "").trim())) || /^Affinity_Gro-?goroth$/i.test(String(vars[162] || ""))) {
+      return GAME_PROFILES.fh1;
+    }
     if (swCount > 3500 && mapInfos.length >= 170) return GAME_PROFILES.termina;
     return GAME_PROFILES.generic;
   }
@@ -267,6 +312,7 @@
     _ovKey: "",
     _ovCleared: true,
     _pendingSafeSpawn: null,
+    _lastReturnPos: null,
     _searchTimer: 0,
   };
 
@@ -281,7 +327,8 @@
       speed: "Speed",
       save: "Save Anywhere",
       ceTp: "Teleport (CE 347)",
-      hexenJump: "Hexen (Map 31)",
+      hexenJump: "Hexen (Map)",
+      returnBookmark: "↩ Return Bookmark",
       nativeDbg: "Native Debug (F9)",
       unstuck: "Unstuck (Safe Tile)",
       clearInterp: "Abort Cutscene / Interp",
@@ -308,7 +355,8 @@
       speed: "Velocidad",
       save: "Guardar Aquí",
       ceTp: "Teleport (CE 347)",
-      hexenJump: "Hexen (Mapa 31)",
+      hexenJump: "Hexen (Mapa)",
+      returnBookmark: "↩ Volver al Mapa Anterior",
       nativeDbg: "Debug Nativo (F9)",
       unstuck: "Destrabar (Tile Segura)",
       clearInterp: "Abortar Escena / Intérprete",
@@ -473,9 +521,30 @@
     return fallback;
   }
 
-  function safeWarpToMap(mapId, preferredX, preferredY) {
+  function clearScreenTintsAndFogs() {
+    try {
+      if (typeof $gameScreen !== "undefined" && $gameScreen) {
+        if (typeof $gameScreen.startTint === "function") $gameScreen.startTint([0, 0, 0, 0], 0);
+        else if (typeof $gameScreen.clearTone === "function") $gameScreen.clearTone();
+        if (typeof $gameScreen.eraseFog === "function") {
+          for (let i = 1; i <= 10; i++) {
+            try { $gameScreen.eraseFog(i); } catch (_) {}
+          }
+        }
+      }
+      if (typeof $gameMap !== "undefined" && $gameMap && typeof $gameMap.changeBattleback === "function") {
+        // Clear any leftover layer-plugin pictures/overlays gently if map switches cleanly
+      }
+    } catch (_) {}
+  }
+
+  function safeWarpToMap(mapId, preferredX, preferredY, skipBookmark) {
     if (!onMap()) { notify(t("mapOnly")); return; }
     if (!$dataMapInfos[mapId]) { notify(`Map #${mapId} does not exist`); return; }
+    if (!skipBookmark && $gameMap.mapId() !== mapId) {
+      STATE._lastReturnPos = { mapId: $gameMap.mapId(), x: $gamePlayer.x, y: $gamePlayer.y };
+    }
+    clearScreenTintsAndFogs();
     const hasCoords = typeof preferredX === "number" && typeof preferredY === "number";
     STATE._pendingSafeSpawn = { mapId, hasCoords, x: hasCoords ? preferredX : 0, y: hasCoords ? preferredY : 0 };
     STATE.open = false;
@@ -483,15 +552,57 @@
     $gamePlayer.reserveTransfer(mapId, hasCoords ? preferredX : 1, hasCoords ? preferredY : 1, 2, 0);
   }
 
+  function clearActorSurvivalStates(actor, isFh1) {
+    if (!actor || typeof actor.removeState !== "function") return;
+    if (isFh1) {
+      // Clear F&H1 Hunger LVL 1..5 (39..43), Fear LVL 1..5 (44..48), Panophobia (67),
+      // and limb/bleeding/infection states (3,4,5,14,19,31,55,56) safely while preserving actor alive
+      const fh1States = [3, 4, 5, 14, 19, 31, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 55, 56, 67];
+      fh1States.forEach((stId) => {
+        try {
+          if (typeof actor.isStateAffected === "function" ? actor.isStateAffected(stId) : true) {
+            actor.removeState(stId);
+          }
+        } catch (_) {}
+      });
+    }
+  }
+
+  function resetFh1SurvivalVars() {
+    if (!inGame()) return;
+    const prevVars = [];
+    // V27 HUNGER, V106 TempHUNGER, V138..V150 HUNGER_*, V230..V250 *_infection_*, V399 fear_mind
+    const zeroVars = [27, 106, 399];
+    for (let i = 138; i <= 150; i++) zeroVars.push(i);
+    for (let i = 230; i <= 250; i++) zeroVars.push(i);
+    zeroVars.forEach((vid) => {
+      if (vid < $dataSystem.variables.length) {
+        const cur = $gameVariables.value(vid);
+        if (cur !== 0) {
+          prevVars.push([vid, cur]);
+          $gameVariables.setValue(vid, 0);
+        }
+      }
+    });
+    if (prevVars.length) pushUndo({ label: "F&H1 Survival Reset", vars: prevVars });
+  }
+
   function healParty() {
     if (!inGame()) return;
+    const profile = detectGameProfile();
+    const isFh1 = profile.id === "fh1";
     $gameParty.members().forEach((actor) => {
       if (!actor) return;
-      actor.recoverAll();
+      if (typeof actor.recoverAll === "function") actor.recoverAll();
+      clearActorSurvivalStates(actor, isFh1);
       actor.setHp(actor.mhp);
       actor.setMp(actor.mmp);
+      if (typeof actor.refresh === "function") actor.refresh();
     });
-    notify(STATE.lang === "es" ? "Grupo curado al 100%" : "Party healed (HP/MP/States)");
+    if (isFh1) resetFh1SurvivalVars();
+    notify(STATE.lang === "es"
+      ? (isFh1 ? "Grupo curado + Hambre/Miedo/Extremidades limpias" : "Grupo curado al 100%")
+      : (isFh1 ? "Party healed + Hunger/Fear/Limbs cleared" : "Party healed (HP/MP/States)"));
   }
 
   function applySpeedAndNoClip() {
@@ -730,6 +841,7 @@
             $gamePlayer.locate(safe.x, safe.y);
             $gamePlayer.center(safe.x, safe.y);
           }
+          clearScreenTintsAndFogs();
           STATE._ovKey = "";
         }
       };
@@ -948,7 +1060,8 @@
         <button class="tad-btn ${STATE.speedLevel > 0 ? "on" : ""}" data-act="speed" ${mapReady ? "" : "disabled"}>${t("speed")}: ${STATE.speedLevel + 1}×</button>
         <button class="tad-btn" data-act="save" ${mapReady ? "" : "disabled"}>${t("save")}</button>
         ${profile.teleportCommonEventId ? `<button class="tad-btn" data-act="ce-teleport" ${mapReady ? "" : "disabled"}>${t("ceTp")}</button>` : ""}
-        ${profile.hasHexenMap ? `<button class="tad-btn" data-act="goto-hexen" ${mapReady ? "" : "disabled"}>${t("hexenJump")}</button>` : ""}
+        ${profile.hasHexenMap ? `<button class="tad-btn" data-act="goto-hexen" ${mapReady ? "" : "disabled"}>${t("hexenJump")} (#${profile.hexenMapId})</button>` : ""}
+        ${STATE._lastReturnPos && mapReady ? `<button class="tad-btn on" data-act="return-bookmark">${t("returnBookmark")} (#${STATE._lastReturnPos.mapId})</button>` : ""}
         <button class="tad-btn warn" data-act="unstuck" ${mapReady ? "" : "disabled"}>${t("unstuck")}</button>
         <button class="tad-btn" data-act="undo" ${STATE.undoStack.length ? "" : "disabled"}>${t("undo")} (${STATE.undoStack.length})</button>
         <button class="tad-btn" data-act="snapshot" ${inGame() ? "" : "disabled"}>${t("snapshot")}</button>
@@ -1008,7 +1121,20 @@
         </div>`;
     }).join("") || `<div class="tad-note">None active on this map.</div>`;
 
+    const perf = (typeof window !== "undefined" && window.FungerMobilePerf && window.FungerMobilePerf.getConfig)
+      ? window.FungerMobilePerf.getConfig()
+      : null;
+    const perfHtml = perf ? `
+      <div class="tad-section">Mobile Perf &amp; WebGL Shield (FungerMobilePerf)</div>
+      <div class="tad-grid">
+        <button class="tad-btn ${perf.lightInterval > 1 ? "on" : ""}" data-act="perf-light">Light Interval: ${perf.lightInterval}f</button>
+        <button class="tad-btn ${perf.disableFilters ? "on" : ""}" data-act="perf-filters">Disable Shaders: ${perf.disableFilters ? "ON" : "OFF"}</button>
+        <button class="tad-btn ${perf.disableFogs ? "on" : ""}" data-act="perf-fogs">Hide Fog Layer: ${perf.disableFogs ? "ON" : "OFF"}</button>
+        <button class="tad-btn ${perf.capDpr ? "on" : ""}" data-act="perf-dpr">1:1 DPR Cap: ${perf.capDpr ? "ON" : "OFF"}</button>
+      </div>` : "";
+
     body.innerHTML = `
+      ${perfHtml}
       <div class="tad-section">Live Map Overlays (Smooth Mode default)</div>
       <div class="tad-grid">
         <button class="tad-btn ${STATE.overlayEvents ? "on" : ""}" data-act="ov-events">${t("ovEvents")}: ${STATE.overlayEvents ? "ON" : "OFF"}</button>
@@ -1077,14 +1203,22 @@
 
     let presetHtml = "";
     if (profile.id === "termina") {
+      const chReady = $gameSwitches.value(1151) && $gameSwitches.value(1977) && $gameSwitches.value(2023) && $gameSwitches.value(2024) && $gameSwitches.value(2025) && $gameSwitches.value(2026);
+      const all14Ready = profile.contestantSoulSwitches.every((s) => $gameSwitches.value(s.id));
+      const chambaraReady = $gameSwitches.value(1151) && $gameSwitches.value(1183);
+      const leader = $gameParty.leader();
+      const hasChSkill = leader && typeof leader.hasSkill === "function" && leader.hasSkill(799);
       presetHtml = `
         <div class="tad-section">One-Tap Highlights, Souls &amp; NG+ (Termina)</div>
         <div class="tad-grid">
-          <button class="tad-btn on" data-act="all-souls">✦ All Contestant Souls (12)</button>
+          <button class="tad-btn ${all14Ready ? "on" : ""}" data-act="all-souls">✦ All Contestant Souls (14 incl. Tanaka &amp; Pav)</button>
           <button class="tad-btn on" data-act="max-gods">✦ Max God Affinities (cap 2–3)</button>
           <button class="tad-btn on" data-act="all-bibles">✦ All Skin Bibles (6)</button>
-          <button class="tad-btn on" data-act="unlock-ngplus">✦ Unlock NG+ Endings (A/B/C)</button>
+          <button class="tad-btn on" data-act="unlock-ngplus">✦ Unlock NG+ Global Meta (A/B/C)</button>
+          <button class="tad-btn ${chambaraReady ? "on" : "warn"}" data-act="unlock-tormented">🔥 Tormented One / Chambara (#1151)</button>
+          <button class="tad-btn ${hasChSkill && chReady ? "on" : "warn"}" data-act="fix-chains">⛓ Fix Chains of Torment (#799)</button>
         </div>
+        <div class="tad-note"><b>Hexen Notes:</b> Contestant Souls now include <b>Tanaka (#738)</b> &amp; <b>Pav (#739)</b>. Chambara's right-side Hexen node uses <b>SW 1151 (Tormented_one1)</b> + prerequisite <b>SW 2024 (Black Orb)</b>; learning Chains of Torment sets <code>Skill #799</code> + full tree flags (<code>1151/1977/2023-2026</code>) so both Map031 nodes and skill work cleanly. Note: Rher (<code>V263</code>) drops during intro/table events, so use <b>Max God Affinities</b> after intro.</div>
         <div class="tad-section">1-Tap Ending Cutscenes (Map 154)</div>
         <div class="tad-grid">
           <button class="tad-btn warn" data-act="play-ending" data-end="A" ${onMap() ? "" : "disabled"}>🎬 Ending A (Logic)</button>
@@ -1092,8 +1226,17 @@
           <button class="tad-btn warn" data-act="play-ending" data-end="C" ${onMap() ? "" : "disabled"}>🎬 Ending C (Sulfur)</button>
         </div>`;
     } else if (profile.id === "fh1") {
+      const torchTimer = $gameVariables.value(398);
+      const fearMind = $gameVariables.value(399);
+      const hungerVar = $gameVariables.value(27);
       presetHtml = `
-        <div class="tad-warn-box"><b>F&amp;H1 Auto-Detected:</b> Termina-only switch presets are safely hidden to protect your save. God affinities below are resolved dynamically by name.</div>`;
+        <div class="tad-section">F&amp;H1 Survival &amp; Empty Scroll Tools</div>
+        <div class="tad-grid">
+          <button class="tad-btn on" data-act="max-gods">✦ Max God Affinities (V162–165)</button>
+          <button class="tad-btn" data-act="var-set" data-id="398" data-val="100">🔥 Torch Timer = 100 (now ${torchTimer})</button>
+          <button class="tad-btn" data-act="heal">♥ Reset Hunger(${hungerVar})/Fear(${fearMind})/Limbs</button>
+          ${(profile.quickCes || []).map((c) => `<button class="tad-btn" data-act="run-ce" data-id="${c.id}" ${onMap() ? "" : "disabled"}>📜 ${esc(c.label)}</button>`).join("")}
+        </div>`;
     }
 
     const secretMaps = profile.secretMaps.filter((m) => !!$dataMapInfos[m.id]);
@@ -1285,7 +1428,13 @@
     const cat = STATE.itemCat;
     const profile = detectGameProfile();
     const hasKit = profile.utilityKit.length > 0 || (profile.utilityKitMatchers && profile.utilityKitMatchers.length > 0);
+    const quickItemsHtml = (profile.quickItems && profile.quickItems.length)
+      ? `<div class="tad-section">${esc(profile.shortName)} Quick Items</div><div class="tad-grid">` +
+        profile.quickItems.map((qi) => `<button class="tad-btn sm" data-act="add-item" data-id="${qi.id}" data-qty="${qi.qty}">+${qi.qty} ${esc(qi.label)}</button>`).join("") +
+        `</div>`
+      : "";
     body.innerHTML = `
+      ${quickItemsHtml}
       <div class="tad-grid">
         ${hasKit ? `<button class="tad-btn" data-act="kit">Safe Utility Kit (${esc(profile.shortName)})</button>` : ""}
         <button class="tad-btn sm ${cat === "item" ? "on" : ""}" data-act="item-cat" data-cat="item">Items</button>
@@ -1384,7 +1533,14 @@
       if (act === "heal") { healParty(); render(); }
       else if (act === "heal-one") {
         const a = inGame() ? $gameActors.actor(Number(btn.dataset.id)) : null;
-        if (a) { a.recoverAll(); notify(`Healed ${a.name()}`); }
+        if (a) {
+          if (typeof a.recoverAll === "function") a.recoverAll();
+          clearActorSurvivalStates(a, profile.id === "fh1");
+          a.setHp(a.mhp);
+          a.setMp(a.mmp);
+          if (typeof a.refresh === "function") a.refresh();
+          notify(`Healed ${a.name()}`);
+        }
         render();
       }
       else if (act === "god") { STATE.godMode = !STATE.godMode; if (STATE.godMode) healParty(); notify(`God Mode ${STATE.godMode ? "ON" : "OFF"}`); render(); }
@@ -1393,6 +1549,9 @@
       else if (act === "undo") { applyUndo(); render(); }
       else if (act === "save") {
         if (!onMap()) { notify(t("mapOnly")); return; }
+        if (profile.id === "fh1" && typeof DataManager !== "undefined" && typeof DataManager.latestSavefileId === "function" && DataManager.latestSavefileId() > 15) {
+          notify(STATE.lang === "es" ? "⚠ Evita guardar sobre Slot 15 en F&H1 Android" : "⚠ Avoid saving past Slot 15 in F&H1 Android");
+        }
         STATE.open = false; render(); SceneManager.push(Scene_Save);
       }
       else if (act === "ce-teleport") {
@@ -1403,6 +1562,33 @@
         if (!profile.hasHexenMap || !profile.hexenMapId) return;
         const sp = profile.hexenSpawn || {};
         safeWarpToMap(profile.hexenMapId, sp.x, sp.y);
+      }
+      else if (act === "return-bookmark") {
+        if (!STATE._lastReturnPos) return;
+        const bk = STATE._lastReturnPos;
+        STATE._lastReturnPos = null;
+        safeWarpToMap(bk.mapId, bk.x, bk.y, true);
+      }
+      else if (act === "perf-light") {
+        if (window.FungerMobilePerf) {
+          const cur = window.FungerMobilePerf.getConfig().lightInterval;
+          const next = cur >= 3 ? 1 : cur + 1;
+          window.FungerMobilePerf.setLightInterval(next);
+          notify(`Lighting interval: ${next}f`);
+        }
+        render();
+      }
+      else if (act === "perf-filters") {
+        if (window.FungerMobilePerf) notify(`Disable Shaders: ${window.FungerMobilePerf.toggleFilters() ? "ON" : "OFF"}`);
+        render();
+      }
+      else if (act === "perf-fogs") {
+        if (window.FungerMobilePerf) notify(`Hide Fog Layer: ${window.FungerMobilePerf.toggleFogs() ? "ON" : "OFF"}`);
+        render();
+      }
+      else if (act === "perf-dpr") {
+        if (window.FungerMobilePerf) notify(`1:1 DPR Cap: ${window.FungerMobilePerf.toggleCapDpr() ? "ON" : "OFF"}`);
+        render();
       }
       else if (act === "native-debug") {
         if (!inGame()) { notify(t("noSave")); return; }
@@ -1490,17 +1676,41 @@
       else if (act === "world-mode") { STATE.worldMode = btn.dataset.mode; render(); }
       else if (act === "all-souls") {
         if (profile.id !== "termina" || !inGame()) return;
+        const allSw = profile.contestantSoulSwitches.concat(profile.specialSoulSwitches || []);
         if (!window.confirm(STATE.lang === "es"
-          ? "¿Activar los 12 switches de almas de concursantes? (Incluye Undo por si acaso)"
-          : "Enable all 12 contestant soul switches? (Undo snapshot saved)")) return;
-        const prev = profile.contestantSoulSwitches.map((s) => [s.id, $gameSwitches.value(s.id)]);
-        pushUndo({ label: "All Contestant Souls", switches: prev });
-        profile.contestantSoulSwitches.forEach((s) => $gameSwitches.setValue(s.id, true));
-        notify(STATE.lang === "es" ? "¡12 almas desbloqueadas!" : "All 12 contestant souls unlocked!");
+          ? `¿Activar las ${profile.contestantSoulSwitches.length} almas de concursantes (incl. Tanaka #738 y Pav #739) + almas antiguas/Tormented One? (Incluye Undo)`
+          : `Enable all ${profile.contestantSoulSwitches.length} contestant souls (incl. Tanaka #738 & Pav #739) + Ancient/Tormented souls? (Undo saved)`)) return;
+        const prev = allSw.map((s) => [s.id, $gameSwitches.value(s.id)]);
+        pushUndo({ label: "All Contestant & Special Souls", switches: prev });
+        allSw.forEach((s) => $gameSwitches.setValue(s.id, true));
+        const prevItems = [];
+        [126, 127, 128, 129, 130].forEach((id) => {
+          if ($dataItems[id] && !$gameParty.hasItem($dataItems[id])) {
+            $gameParty.gainItem($dataItems[id], 1);
+            prevItems.push([$dataItems[id], -1]);
+          }
+        });
+        if (prevItems.length && STATE.undoStack.length) STATE.undoStack[STATE.undoStack.length - 1].items = prevItems;
+        notify(STATE.lang === "es" ? "¡14 almas (incl. Tanaka/Pav) + Almas Antiguas ON!" : "All 14 contestant souls (incl. Tanaka/Pav) + Ancient souls ON!");
+        render();
+      }
+      else if (act === "unlock-tormented") {
+        if (profile.id !== "termina" || !inGame()) return;
+        const tSw = [1064, 1141, 1147, 1151, 1183, 1977, 2023, 2024, 2025];
+        const prevSw = tSw.map((id) => [id, $gameSwitches.value(id)]);
+        const prevItems = [];
+        pushUndo({ label: "Unlock Tormented One / Chambara", switches: prevSw });
+        tSw.forEach((id) => $gameSwitches.setValue(id, true));
+        if ($dataItems[129] && !$gameParty.hasItem($dataItems[129])) {
+          $gameParty.gainItem($dataItems[129], 1);
+          prevItems.push([$dataItems[129], -1]);
+        }
+        if (prevItems.length && STATE.undoStack.length) STATE.undoStack[STATE.undoStack.length - 1].items = prevItems;
+        notify(STATE.lang === "es" ? "¡Tormented One / Chambara (SW 1151 + nodo Hexen) desbloqueado!" : "Tormented One / Chambara (SW 1151 + Hexen node) unlocked!");
         render();
       }
       else if (act === "max-gods") {
-        if (profile.id !== "termina" || !inGame()) return;
+        if (!inGame() || !profile.godAffinityVars.length) return;
         const prev = profile.godAffinityVars.map((g) => [g.id, $gameVariables.value(g.id)]);
         pushUndo({ label: "Max God Affinities", vars: prev });
         profile.godAffinityVars.forEach((g) => $gameVariables.setValue(g.id, g.max));
@@ -1528,8 +1738,39 @@
         const ids = [1428, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440];
         const prev = ids.map((id) => [id, $gameSwitches.value(id)]);
         pushUndo({ label: "Unlock NG+ Endings", switches: prev });
-        ids.forEach((id) => $gameSwitches.setValue(id, true));
-        notify(STATE.lang === "es" ? "¡NG+ y todos los Finales (A/B/C + 8 PJs) desbloqueados!" : "All NG+ Global Endings (A/B/C + 8 Chars) unlocked!");
+        ids.forEach((id) => {
+          $gameSwitches.setValue(id, true);
+          if (typeof $gameSwitches.processMetaChange === "function") {
+            try { $gameSwitches.processMetaChange(id, true, true); } catch (_) {}
+          }
+        });
+        if (typeof ConfigManager !== "undefined") {
+          try {
+            if (typeof ConfigManager.loadMetaSwitchesVariables === "function") {
+              const globalMeta = ConfigManager.loadMetaSwitchesVariables(0);
+              if (globalMeta && globalMeta.switches) {
+                ids.forEach((id) => { globalMeta.switches[id] = true; });
+              }
+            }
+            if (typeof ConfigManager.save === "function") ConfigManager.save();
+          } catch (_) {}
+        }
+        notify(STATE.lang === "es" ? "¡NG+ Global Meta persistido (A/B/C + 8 PJs)!" : "All NG+ Global Meta Endings persisted!");
+        render();
+      }
+      else if (act === "fix-chains") {
+        if (profile.id !== "termina" || !inGame()) return;
+        const chainSw = [1064, 1147, 1151, 1183, 1977, 2023, 2024, 2025, 2026];
+        const prevSw = chainSw.map((id) => [id, $gameSwitches.value(id)]);
+        pushUndo({ label: "Fix Chains of Torment", switches: prevSw });
+        chainSw.forEach((id) => $gameSwitches.setValue(id, true));
+        const targets = STATE.skillAllParty ? $gameParty.members() : [$gameParty.leader()];
+        targets.forEach((a) => {
+          if (a && typeof a.learnSkill === "function") a.learnSkill(799);
+        });
+        notify(STATE.lang === "es"
+          ? "¡Chains of Torment (#799) + Chambara (1151/2023-2026) activados!"
+          : "Learned Chains of Torment (#799) + Chambara Hexen flags (1151/2023-2026) ON!");
         render();
       }
       else if (act === "play-ending") {
